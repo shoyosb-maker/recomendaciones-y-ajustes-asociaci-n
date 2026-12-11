@@ -53,7 +53,7 @@ El mapa de la portada se genera con **Blender 5.3** a partir de la geometría de
 blender -b -P tools/mapa-3d.py
 ```
 
-El script crea el terreno con relieve procedural, el borde dorado y la base circular, y guarda `assets/map/mapa-eje-cafetero.png`. La versión que usa la página es `assets/map/mapa-eje-cafetero.webp`. Si se cambia el encuadre, conviene actualizar los porcentajes de las etiquetas de los departamentos en `index.html`.
+El script crea el terreno con relieve procedural y el borde dorado, y guarda `assets/map/mapa-eje-cafetero.png` con fondo transparente. La base circular y el anillo segmentado se dibujan con CSS en la página. La versión que usa la página es `assets/map/mapa-eje-cafetero.webp`. Si se cambia el encuadre, conviene actualizar los porcentajes de las etiquetas de los departamentos en `index.html`.
 
 ## Identidad visual
 

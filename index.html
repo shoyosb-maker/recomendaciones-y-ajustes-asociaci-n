@@ -145,6 +145,11 @@
         </p>
 
         <div class="gf-vision__grid">
+          <span class="gf-conn gf-conn--tl" aria-hidden="true"></span>
+          <span class="gf-conn gf-conn--tr" aria-hidden="true"></span>
+          <span class="gf-conn gf-conn--bl" aria-hidden="true"></span>
+          <span class="gf-conn gf-conn--br" aria-hidden="true"></span>
+
           <div class="gf-metric gf-metric--tl">
             <strong>47</strong>
             <span>Artículos de estatutos</span>
@@ -156,7 +161,14 @@
 
           <figure class="gf-map">
             <div class="gf-map__stage">
+              <span class="gf-map__halo" aria-hidden="true"></span>
               <img src="assets/map/mapa-eje-cafetero.webp" alt="Mapa en relieve del Eje Cafetero con Caldas, Risaralda y Quindío" width="1400" height="1400" loading="lazy" decoding="async">
+              <svg class="gf-map__ring" viewBox="0 0 200 200" aria-hidden="true">
+                <circle class="ring-outer" cx="100" cy="100" r="97"></circle>
+                <circle class="ring-ticks" cx="100" cy="100" r="92"></circle>
+                <circle class="ring-arcs" cx="100" cy="100" r="87"></circle>
+                <circle class="ring-inner" cx="100" cy="100" r="80"></circle>
+              </svg>
               <svg class="gf-map__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
                 <polyline points="72,21 62,21 56.2,35.5"></polyline>
                 <polyline points="20,42 34.3,45.5"></polyline>
@@ -165,9 +177,9 @@
                 <circle cx="34.3" cy="45.5" r="0.9"></circle>
                 <circle cx="43" cy="67.8" r="0.9"></circle>
               </svg>
-              <span class="gf-map__dept" style="left:72%;top:18%"><b>Caldas</b><small>Manizales</small></span>
-              <span class="gf-map__dept" style="left:18%;top:41%"><b>Risaralda</b><small>Pereira</small></span>
-              <span class="gf-map__dept" style="left:50%;top:86%"><b>Quindío</b><small>Armenia</small></span>
+              <span class="gf-map__dept" style="left:74%;top:15%"><b>Caldas</b><small>Manizales</small></span>
+              <span class="gf-map__dept gf-map__dept--left" style="left:10%;top:39%"><b>Risaralda</b><small>Pereira</small></span>
+              <span class="gf-map__dept" style="left:50%;top:88%"><b>Quindío</b><small>Armenia</small></span>
             </div>
             <figcaption>Cobertura regional · Eje Cafetero</figcaption>
           </figure>

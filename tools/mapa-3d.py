@@ -58,7 +58,7 @@ coslat = math.cos(math.radians(lat0))
 pts_xy = [((lon - lon0) * coslat, lat - lat0) for lon, lat in allpts]
 max_radius = max((p[0] ** 2 + p[1] ** 2) ** 0.5 for p in pts_xy)
 ORTHO = 2.4
-scale = 1.05 / max_radius
+scale = 1.12 / max_radius
 
 
 def to_world(lon, lat):
@@ -192,9 +192,7 @@ for name, polys in rings.items():
     disp2.strength = 0.16
     disp2.direction = "Z"
 
-bpy.ops.mesh.primitive_cylinder_add(vertices=160, radius=1.17, depth=0.14, location=(0, 0, -0.08))
-base = bpy.context.active_object
-base.data.materials.append(base_mat)
+# El disco base se dibuja en CSS para integrarlo con el panel.
 
 bpy.ops.mesh.primitive_torus_add(major_radius=1.155, minor_radius=0.011, major_segments=200, minor_segments=12, location=(0, 0, 0.0))
 rim = bpy.context.active_object

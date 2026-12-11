@@ -467,11 +467,11 @@ main > .section.gf-vision > .container {
 
 .gf-vision__grid {
   display: grid;
-  grid-template-columns: minmax(170px, 0.85fr) minmax(300px, 1.7fr) minmax(170px, 0.85fr);
+  grid-template-columns: minmax(180px, 0.8fr) minmax(320px, 2fr) minmax(180px, 0.8fr);
   grid-template-areas:
     "tl map tr"
     "bl map br";
-  gap: 20px clamp(1.2rem, 3vw, 2.6rem);
+  gap: 20px clamp(1rem, 2.2vw, 1.8rem);
   align-items: center;
 }
 
@@ -1097,6 +1097,21 @@ details.faq > summary::before {
 }
 
 /* ---------- Responsive ---------- */
+
+@media (max-width: 1200px) {
+  .gf-ribbon::before,
+  .gf-ribbon::after {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .section-kicker::before,
+  .section-kicker::after {
+    display: none;
+  }
+}
+
 @media (max-width: 1000px) {
   .gf-vision__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1412,6 +1427,239 @@ th {
 @media (max-width: 520px) {
   .gf-map__dept {
     background: rgba(8, 15, 10, 0.86);
+  }
+}
+
+/* =========================================================
+   Visión general — acercamiento al referente
+   ========================================================= */
+
+main > .section.gf-vision {
+  padding-top: clamp(4.6rem, 6.4vw, 5.8rem);
+}
+
+.gf-ribbon {
+  width: min(92%, 900px);
+}
+
+.gf-ribbon span {
+  padding: 11px 34px;
+  font-size: clamp(0.78rem, 1.6vw, 1rem);
+  letter-spacing: 0.2em;
+}
+
+.gf-ribbon::before,
+.gf-ribbon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  height: 9px;
+  width: clamp(24px, 4vw, 70px);
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #e8d19a, #8a6a32);
+  clip-path: polygon(0 50%, 12px 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 12px 100%);
+  opacity: 0.8;
+}
+
+.gf-ribbon::before {
+  right: 100%;
+  margin-right: 8px;
+}
+
+.gf-ribbon::after {
+  left: 100%;
+  margin-left: 8px;
+}
+
+.gf-vision__lead {
+  max-width: 74ch;
+  margin-bottom: 34px;
+  font-size: 0.96rem;
+}
+
+.gf-vision__grid {
+  position: relative;
+}
+
+/* Medallón */
+.gf-map__stage {
+  max-width: 620px;
+}
+
+.gf-map__halo {
+  position: absolute;
+  inset: 1.5%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #1d2f22 0%, #122018 48%, #0a120d 78%);
+  box-shadow:
+    inset 0 0 90px rgba(0, 0, 0, 0.75),
+    0 0 70px rgba(201, 168, 98, 0.1);
+}
+
+.gf-map__stage img {
+  position: relative;
+  z-index: 1;
+}
+
+.gf-map__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  transform: rotate(-90deg);
+}
+
+.gf-map__ring circle {
+  fill: none;
+}
+
+.ring-outer {
+  stroke: rgba(201, 168, 98, 0.32);
+  stroke-width: 0.6;
+}
+
+.ring-ticks {
+  stroke: rgba(201, 168, 98, 0.45);
+  stroke-width: 4;
+  stroke-dasharray: 1 6;
+}
+
+.ring-arcs {
+  stroke: var(--gf-gold);
+  stroke-width: 2.6;
+  stroke-dasharray: 105 62;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 4px rgba(201, 168, 98, 0.5));
+}
+
+.ring-inner {
+  stroke: rgba(201, 168, 98, 0.25);
+  stroke-width: 0.5;
+  stroke-dasharray: 2 5;
+}
+
+/* Llamadas fuera del círculo */
+.gf-map__dept {
+  background: none;
+  border: 0;
+  padding: 0;
+  align-items: flex-start;
+  text-align: left;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.gf-map__dept b {
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: var(--gf-gold-2);
+}
+
+.gf-map__dept small {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: #d7cdb0;
+}
+
+.gf-map__dept--left {
+  align-items: flex-end;
+  text-align: right;
+}
+
+/* Métricas con doble marco */
+.gf-metric {
+  padding: 22px 24px;
+  background:
+    linear-gradient(180deg, #1a2c22, #101c16) center / calc(100% - 18px) calc(100% - 18px) no-repeat,
+    linear-gradient(180deg, #e8d19a, #8a6a32) center / calc(100% - 16px) calc(100% - 16px) no-repeat,
+    linear-gradient(180deg, #101c16, #0b1410) center / calc(100% - 7px) calc(100% - 7px) no-repeat,
+    linear-gradient(160deg, #f0dfae, #8a6a32);
+}
+
+.gf-metric strong {
+  font-size: clamp(2.3rem, 3.6vw, 3.1rem);
+}
+
+.gf-metric span {
+  color: #d6c9a4;
+}
+
+/* Conectores de las métricas */
+.gf-conn {
+  position: absolute;
+  z-index: 0;
+  height: 1px;
+  width: 30px;
+  background: linear-gradient(90deg, transparent, var(--gf-gold));
+  opacity: 0.75;
+}
+
+.gf-conn::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gf-gold-2);
+}
+
+.gf-conn--tl {
+  left: 23.4%;
+  top: 26%;
+}
+
+.gf-conn--tr {
+  right: 23.4%;
+  top: 26%;
+  transform: scaleX(-1);
+}
+
+.gf-conn--bl {
+  left: 23.4%;
+  bottom: 26%;
+}
+
+.gf-conn--br {
+  right: 23.4%;
+  bottom: 26%;
+  transform: scaleX(-1);
+}
+
+@media (max-width: 1000px) {
+  .gf-conn {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .gf-ribbon::before,
+  .gf-ribbon::after {
+    display: none;
+  }
+
+  .gf-ribbon span {
+    padding: 9px 16px;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+  }
+
+  .gf-map__stage {
+    max-width: 520px;
+  }
+
+  .gf-map__dept b {
+    font-size: 0.56rem;
+  }
+
+  .gf-map__dept small {
+    font-size: 0.6rem;
   }
 }
 
