@@ -1,0 +1,74 @@
+{
+  "brand": "Fundaserinco",
+  "version": "1.0",
+  "location": "Pereira, Risaralda, Colombia",
+  "tagline": "Ingeniería y tecnología verificables.",
+  "colors": {
+    "blue": {
+      "50": "#EFF8FF",
+      "100": "#DBEAFE",
+      "200": "#BFDBFE",
+      "300": "#93C5FD",
+      "400": "#4EA8DE",
+      "500": "#0086C8",
+      "600": "#0072B2",
+      "700": "#005F9E",
+      "800": "#004C82",
+      "900": "#003154"
+    },
+    "coral": {
+      "50": "#FFF7ED",
+      "100": "#FFEDD5",
+      "200": "#FED7AA",
+      "300": "#FDBA74",
+      "400": "#FB923C",
+      "500": "#F48A56",
+      "600": "#EA580C",
+      "700": "#C2410C",
+      "800": "#9A3412",
+      "900": "#7C2D12"
+    },
+    "neutral": {
+      "ink": "#0F1019",
+      "slate": "#131B2E",
+      "surface": "#FAF8FF",
+      "surfaceContainer": "#EAEDFF",
+      "surfaceContainerLow": "#F2F3FF",
+      "outline": "#6F7881",
+      "outlineVariant": "#BFC7D2"
+    }
+  },
+  "semantic": {
+    "primary": "#0086C8",
+    "primaryDeep": "#005F9E",
+    "secondary": "#F48A56",
+    "accent": "#2456D6",
+    "onPrimary": "#FFFFFF",
+    "onSurface": "#0F1019"
+  },
+  "gradients": {
+    "orbit": "linear-gradient(135deg, #0086C8 0%, #4EA8DE 100%)",
+    "solar": "linear-gradient(90deg, #F48A56 0%, #F97316 100%)"
+  },
+  "typography": {
+    "brand": "Plus Jakarta Sans",
+    "ui": "Albert Sans",
+    "scale": {
+      "display-lg": { "size": "56px", "lineHeight": "64px", "weight": 800 },
+      "headline-xl": { "size": "40px", "lineHeight": "48px", "weight": 700 },
+      "headline-lg": { "size": "32px", "lineHeight": "40px", "weight": 700 },
+      "headline-md": { "size": "24px", "lineHeight": "32px", "weight": 600 },
+      "body-lg": { "size": "18px", "lineHeight": "28px", "weight": 400 },
+      "body-md": { "size": "16px", "lineHeight": "24px", "weight": 400 },
+      "body-sm": { "size": "14px", "lineHeight": "20px", "weight": 400 },
+      "label-md": { "size": "14px", "lineHeight": "20px", "weight": 600 },
+      "label-sm": { "size": "12px", "lineHeight": "16px", "weight": 600 },
+      "caption": { "size": "11px", "lineHeight": "14px", "weight": 500 }
+    }
+  },
+  "radius": {
+    "sm": "4px",
+    "md": "8px",
+    "lg": "12px"
+  }
+}

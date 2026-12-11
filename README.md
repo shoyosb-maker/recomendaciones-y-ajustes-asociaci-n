@@ -14,6 +14,7 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 - Checklist interactivo de 41 requisitos.
 - Visor de PDF integrado con PDF.js para el acta, los estatutos, el reglamento y el documento completo.
 - Menú de navegación flotante que se despliega desde un botón circular.
+- Brand hub Fundaserinco con logo, colorimetría, tipografía, componentes UI, aplicaciones y descargas.
 - Riesgos, reglas de oro y requisitos por objetivo.
 - Plantillas, anexos y preguntas frecuentes.
 
@@ -24,12 +25,16 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 - `app.js`: pestañas, acordeones, búsqueda, checklist persistente, copiado y visor PDF.
 - `assets/`: fondo, logo, favicons y PDF.js.
 - `assets/pdf/`: acta, estatutos, reglamento y documento completo en PDF.
+- `brand.html`, `brand.css`, `brand.js`: manual de marca y sistema de diseño Fundaserinco.
+- `assets/brand/`: logos, símbolos, favicons, imagen Open Graph y tokens de marca.
 
 ## Cómo abrirlo
 
 Abra `index.html` en un navegador moderno. No requiere servidor ni dependencias.
 
 Para leer los documentos, use los botones **Ver PDF**. El visor integrado permite cambiar de página, ampliar, ajustar al ancho, descargar el archivo o abrirlo en una pestaña.
+
+Para consultar la identidad de marca, use el botón **Marca** del encabezado, el enlace **Marca** del menú flotante o la tarjeta **Manual de marca** en Anexos. El brand hub incluye descargas de logos, favicons y tokens CSS/JSON.
 
 ## Aviso legal
 

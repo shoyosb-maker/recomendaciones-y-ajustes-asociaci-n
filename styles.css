@@ -2132,6 +2132,20 @@ body.pdf-open {
     width: calc(100% - 28px);
     max-height: 65vh;
   }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-actions .icon-btn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+  }
+
+  .header-actions .btn {
+    padding: 8px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
