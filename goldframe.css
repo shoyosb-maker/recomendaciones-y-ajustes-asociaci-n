@@ -430,13 +430,14 @@ main > .section > .container {
   z-index: 3;
   display: flex;
   justify-content: center;
-  width: min(92%, 760px);
+  width: min(92%, 640px);
 }
 
 .gf-ribbon span {
   display: block;
   width: 100%;
   padding: 10px 20px;
+  font-size: clamp(0.74rem, 1.5vw, 0.95rem);
   text-align: center;
   color: #171105;
   font-size: clamp(0.68rem, 1.3vw, 0.86rem);
@@ -1208,6 +1209,209 @@ details.faq > summary::before {
 
   .gf-map__dept small {
     font-size: 0.44rem;
+  }
+}
+
+/* =========================================================
+   Colorimetría de referencia y visión general
+   ========================================================= */
+
+[data-theme="dark"] {
+  --gf-bg: #0a0c07;
+  --gf-bg-2: #0d120b;
+  --gf-panel: #121a12;
+  --gf-panel-2: #1a251b;
+  --gf-gold: #c9a862;
+  --gf-gold-2: #ecd79e;
+  --gf-gold-3: #8a6a32;
+  --gf-line: rgba(201, 168, 98, 0.45);
+  --gf-line-soft: rgba(201, 168, 98, 0.2);
+  --gf-text: #f1eee2;
+  --gf-muted: #a7b0a3;
+  --gf-green: #6f8f5a;
+  --gf-green-soft: rgba(111, 143, 90, 0.16);
+  --gf-panel-bg: linear-gradient(180deg, rgba(23, 31, 23, 0.97), rgba(10, 14, 9, 0.99));
+}
+
+body {
+  background-color: var(--gf-bg);
+  background-image:
+    radial-gradient(1200px 620px at 50% -12%, rgba(201, 168, 98, 0.09), transparent 62%),
+    radial-gradient(900px 520px at 100% 28%, rgba(76, 120, 80, 0.1), transparent 60%),
+    radial-gradient(900px 520px at 0% 72%, rgba(76, 120, 80, 0.08), transparent 60%),
+    var(--gf-noise);
+}
+
+main > .section {
+  background:
+    radial-gradient(620px 240px at 50% 0%, rgba(111, 143, 90, 0.08), transparent 72%),
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCI+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5YTg2MiIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIwLjA5Ij4KPHBhdGggZD0iTTEyIDM0aDY0djU0aDc0Ii8+PHBhdGggZD0iTTEyIDEyOGg0MnY2Mmg2NCIvPjxwYXRoIGQ9Ik0yMjggNzBoLTU0djQyaC00MiIvPjxwYXRoIGQ9Ik0yMjggMTc2aC03MHY0MCIvPgo8L2c+CjxnIGZpbGw9IiNjOWE4NjIiIG9wYWNpdHk9IjAuMTQiPgo8Y2lyY2xlIGN4PSI3NiIgY3k9IjM0IiByPSIyLjIiLz48Y2lyY2xlIGN4PSI1NCIgY3k9IjEyOCIgcj0iMi4yIi8+PGNpcmNsZSBjeD0iMTc0IiBjeT0iNzAiIHI9IjIuMiIvPjxjaXJjbGUgY3g9IjE1OCIgY3k9IjE3NiIgcj0iMi4yIi8+CjwvZz48L3N2Zz4=") 0 0 / 240px 240px repeat,
+    var(--gf-noise),
+    var(--gf-panel-bg);
+  box-shadow:
+    inset 0 0 0 5px rgba(201, 168, 98, 0.045),
+    inset 0 0 90px rgba(0, 0, 0, 0.5),
+    0 30px 80px rgba(0, 0, 0, 0.32);
+}
+
+/* Cintas: marco dorado con interior verde profundo */
+.section-kicker,
+.gf-ribbon span {
+  color: #f3efe2;
+  background:
+    linear-gradient(180deg, #1d2f25, #101b16) center / calc(100% - 4px) calc(100% - 4px) no-repeat,
+    linear-gradient(180deg, #e8d19a, #a37f38);
+  box-shadow: 0 0 30px rgba(201, 168, 98, 0.18);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+  font-weight: 700;
+}
+
+.section-kicker::before,
+.section-kicker::after {
+  background: linear-gradient(90deg, transparent, var(--gf-gold));
+}
+
+/* Títulos y números metálicos */
+.section-head h2,
+.gf-metric strong {
+  background-image: linear-gradient(180deg, #f8efcf 0%, #e3c987 52%, #a5813c 100%);
+}
+
+.gf-metric {
+  border: 0;
+  padding: 20px 22px;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  background:
+    linear-gradient(180deg, #1b2f25, #101c16) center / calc(100% - 4px) calc(100% - 4px) no-repeat,
+    linear-gradient(160deg, #e8d19a, #8a6a32);
+}
+
+.gf-metric::before {
+  display: none;
+}
+
+.gf-metric span {
+  color: #cfc6a4;
+}
+
+.gf-metric--tl::after,
+.gf-metric--bl::after,
+.gf-metric--tr::after,
+.gf-metric--br::after {
+  display: none;
+  width: 26px;
+  top: 50%;
+  background: linear-gradient(90deg, var(--gf-line), var(--gf-gold));
+}
+
+@media (min-width: 1001px) {
+  .gf-metric--tl::after,
+  .gf-metric--bl::after {
+    display: block;
+    left: 100%;
+  }
+
+  .gf-metric--tr::after,
+  .gf-metric--br::after {
+    display: block;
+    right: 100%;
+    left: auto;
+    background: linear-gradient(270deg, var(--gf-line), var(--gf-gold));
+  }
+}
+
+/* Mapa: halo, anillo discontinuo y llamadas */
+.gf-map__stage {
+  max-width: 560px;
+  isolation: isolate;
+}
+
+.gf-map__stage img {
+  filter:
+    drop-shadow(0 0 46px rgba(201, 168, 98, 0.14))
+    drop-shadow(0 30px 52px rgba(0, 0, 0, 0.7));
+}
+
+.gf-map__stage::after {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  border-radius: 50%;
+  border: 1px dashed rgba(201, 168, 98, 0.28);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gf-map__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  fill: none;
+  stroke: var(--gf-gold);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.gf-map__lines polyline,
+.gf-map__lines circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.gf-map__lines circle {
+  fill: var(--gf-gold-2);
+  stroke: none;
+}
+
+.gf-map__dept {
+  z-index: 3;
+  background: rgba(8, 15, 10, 0.82);
+  border-color: var(--gf-line);
+  color: var(--gf-text);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* Trazas de circuito en el panel de visión */
+main > .section.gf-vision {
+  background:
+    var(--gf-noise),
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iNTYwIiB2aWV3Qm94PSIwIDAgMTYwIDU2MCI+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M5YTg2MiIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIwLjM0Ij4KPHBhdGggZD0iTTYgNDBoNTh2NTZoODgiLz48cGF0aCBkPSJNNiAxNDBoNDB2NzJoNjB2NjRoNDgiLz48cGF0aCBkPSJNNiAzMjBoNzB2NDhoNzgiLz48cGF0aCBkPSJNNiA0NjBoNTJ2NjBoOTQiLz4KPC9nPgo8ZyBmaWxsPSIjYzlhODYyIiBvcGFjaXR5PSIwLjQ1Ij4KPGNpcmNsZSBjeD0iNjQiIGN5PSI0MCIgcj0iMi4yIi8+PGNpcmNsZSBjeD0iNDYiIGN5PSIxNDAiIHI9IjIuMiIvPjxjaXJjbGUgY3g9Ijc2IiBjeT0iMzIwIiByPSIyLjIiLz48Y2lyY2xlIGN4PSI1OCIgY3k9IjQ2MCIgcj0iMi4yIi8+CjwvZz48L3N2Zz4=") left 24px / 140px 520px no-repeat,
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iNTYwIiB2aWV3Qm94PSIwIDAgMTYwIDU2MCI+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2MCwwKSBzY2FsZSgtMSwxKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzlhODYyIiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjAuMzQiPgo8cGF0aCBkPSJNNiA0MGg1OHY1Nmg4OCIvPjxwYXRoIGQ9Ik02IDE0MGg0MHY3Mmg2MHY2NGg0OCIvPjxwYXRoIGQ9Ik02IDMyMGg3MHY0OGg3OCIvPjxwYXRoIGQ9Ik02IDQ2MGg1MnY2MGg5NCIvPgo8L2c+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE2MCwwKSBzY2FsZSgtMSwxKSIgZmlsbD0iI2M5YTg2MiIgb3BhY2l0eT0iMC40NSI+CjxjaXJjbGUgY3g9IjY0IiBjeT0iNDAiIHI9IjIuMiIvPjxjaXJjbGUgY3g9IjQ2IiBjeT0iMTQwIiByPSIyLjIiLz48Y2lyY2xlIGN4PSI3NiIgY3k9IjMyMCIgcj0iMi4yIi8+PGNpcmNsZSBjeD0iNTgiIGN5PSI0NjAiIHI9IjIuMiIvPgo8L2c+PC9zdmc+") right 24px / 140px 520px no-repeat,
+    var(--gf-panel-bg);
+}
+
+/* Tarjetas y tablas con el verde de referencia */
+.card {
+  background-image: var(--gf-noise), linear-gradient(180deg, rgba(22, 38, 28, 0.96), rgba(12, 20, 14, 0.99));
+}
+
+.phase-card,
+.risk {
+  background-image: var(--gf-noise), linear-gradient(180deg, rgba(20, 35, 26, 0.94), rgba(10, 17, 12, 0.98));
+}
+
+th {
+  background: linear-gradient(180deg, rgba(201, 168, 98, 0.16), rgba(201, 168, 98, 0.05));
+  border-bottom-color: var(--gf-line);
+}
+
+.tab-panel {
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5), inset 0 0 0 4px rgba(201, 168, 98, 0.12);
+}
+
+.floating-menu-toggle {
+  background: linear-gradient(180deg, #f1e2b3, #c9a862 55%, #8a6a32);
+}
+
+.org-node.primary {
+  background: linear-gradient(180deg, #f1e2b3, #c9a862 55%, #8a6a32);
+}
+
+@media (max-width: 520px) {
+  .gf-map__dept {
+    background: rgba(8, 15, 10, 0.86);
   }
 }
 
