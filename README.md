@@ -15,15 +15,18 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 - Visor de PDF integrado con PDF.js para el acta, los estatutos, el reglamento y el documento completo.
 - Menú de navegación flotante que se despliega desde un botón circular.
 - Manual de marca Tecnología Eje Cafetero con símbolo, colorimetría, tipografía, componentes UI, aplicaciones, voz y descargas.
-- Ejemplos de merchandising sobre productos: polo, pocillo, lapicero, termo, toalla, gorra y carné, con fichas de producción.- Riesgos, reglas de oro y requisitos por objetivo.
+- Ejemplos de merchandising sobre productos: polo, pocillo, lapicero, termo, toalla, gorra y carné, con fichas de producción.
+- Capa infográfica: portada editorial, secciones numeradas, mapa del documento, línea de tiempo, placas de imagen y cifras clave.- Riesgos, reglas de oro y requisitos por objetivo.
 - Plantillas, anexos y preguntas frecuentes.
 
 ## Archivos
 
 - `index.html`: contenido y estructura del sitio.
-- `styles.css`: diseño responsive, temas claro/oscuro e impresión.
+- `styles.css`: base funcional (layout, componentes y visor PDF).
+- `infographic.css`: capa visual infográfica; se carga después de `styles.css`.
 - `app.js`: pestañas, acordeones, búsqueda, checklist persistente, copiado y visor PDF.
 - `assets/`: fondo de página y PDF.js.
+- `assets/infographic/`: recortes del símbolo usados como medallones y texturas.
 - `assets/pdf/`: acta, estatutos, reglamento y documento completo en PDF.
 - `brand.html`, `brand.css`, `brand.js`: manual de marca de Tecnología Eje Cafetero.
 - `assets/brand/`: símbolo, lockups horizontal e inverso, favicons, imagen Open Graph, banner y tokens de marca (`tecnologia-eje-tokens.css` / `.json`).
@@ -31,7 +34,7 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 
 ## Cómo abrirlo
 
-Abra `index.html` en un navegador moderno. No requiere servidor ni dependencias.
+Abra `index.html` en un navegador moderno. No requiere servidor ni dependencias. El sitio abre en tema oscuro; el botón de tema cambia a la versión «papel» en tonos crema.
 
 Para leer los documentos, use los botones **Ver PDF**. El visor integrado permite cambiar de página, ampliar, ajustar al ancho, descargar el archivo o abrirlo en una pestaña.
 

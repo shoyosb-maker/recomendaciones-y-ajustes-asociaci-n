@@ -51,8 +51,7 @@
   /* ---------- Tema claro / oscuro ---------- */
   function initTheme() {
     var stored = safeGet(STORAGE.theme);
-    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    var theme = stored || (prefersDark ? "dark" : "light");
+    var theme = stored || "dark";
     root.setAttribute("data-theme", theme);
 
     var button = $("#themeToggle");

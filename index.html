@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,7 @@
   <meta property="og:title" content="Asociación Gremial de Tecnología | Acta, estatutos y ruta legal">
   <meta property="og:description" content="Estructura jurídica, acta de constitución, estatutos y puesta en marcha de una asociación gremial de tecnología en el Eje Cafetero.">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="infographic.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -92,7 +93,7 @@
       <div class="container hero-grid">
         <div>
           <p class="eyebrow">Documento de trabajo · Armenia, Quindío</p>
-          <h1>De una S.A.S. a una <em>asociación gremial</em> con reglas claras.</h1>
+          <h1><span class="h1-line">De una S.A.S.</span> <span class="h1-line h1-line--serif"><em>a una asociación gremial</em></span> <span class="h1-line">con reglas claras.</span></h1>
           <p class="hero-lead">
             Reestructuración del acta de constitución, los estatutos, el reglamento interno
             y la puesta en marcha de una entidad sin ánimo de lucro para articular a las
@@ -112,9 +113,37 @@
             <span class="badge">Decreto 2150 de 1995</span>
             <span class="badge">Ley 1581 de 2012</span>
           </div>
+
+          <ul class="medallions" aria-label="Ejes de la identidad">
+            <li>
+              <img src="assets/infographic/medallon-grano.webp" alt="" width="46" height="46" loading="lazy" decoding="async">
+              <span><strong>Territorio</strong><small>Café y paisaje</small></span>
+            </li>
+            <li>
+              <img src="assets/infographic/medallon-engranaje.webp" alt="" width="46" height="46" loading="lazy" decoding="async">
+              <span><strong>Industria</strong><small>Oficio técnico</small></span>
+            </li>
+            <li>
+              <img src="assets/infographic/medallon-circuito.webp" alt="" width="46" height="46" loading="lazy" decoding="async">
+              <span><strong>Tecnología</strong><small>Datos y conectividad</small></span>
+            </li>
+          </ul>
+
+          <ul class="hero-stats" aria-label="Cifras del documento">
+            <li><strong>47</strong><span>artículos de estatutos</span></li>
+            <li><strong>16</strong><span>artículos de reglamento</span></li>
+            <li><strong>6</strong><span>fases de puesta en marcha</span></li>
+            <li><strong>41</strong><span>requisitos verificables</span></li>
+          </ul>
         </div>
 
-        <aside class="hero-card" aria-labelledby="estado-proyecto">
+        <div class="hero-visual">
+          <figure class="hero-figure">
+            <img src="assets/brand/brand-banner.jpg" alt="Composición de marca: engranaje, grano de café y circuito sobre el paisaje cafetero" width="768" height="768" decoding="async">
+            <figcaption><span>Eje Cafetero · Colombia</span><span>Expediente 2026</span></figcaption>
+          </figure>
+
+          <aside class="hero-card" aria-labelledby="estado-proyecto">
           <h2 id="estado-proyecto">Estado actual del proyecto</h2>
           <p>Lo que hay, lo que falta y la decisión que no conviene aplazar.</p>
           <ul class="hero-list">
@@ -139,7 +168,8 @@
               <span><b>Riesgo inmediato: entrega documental</b><small>No enviar documentos firmados ni prometer servicios a terceros antes de constituir.</small></span>
             </li>
           </ul>
-        </aside>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -153,12 +183,27 @@
       </div>
     </div>
 
+    <div class="container">
+      <nav class="doc-map" aria-label="Mapa del documento">
+        <a href="#diagnostico"><span>01</span>Diagnóstico</a>
+        <a href="#marco-legal"><span>02</span>Marco legal</a>
+        <a href="#decision"><span>03</span>Decisión</a>
+        <a href="#documentos"><span>04</span>Documentos</a>
+        <a href="#estructura"><span>05</span>Estructura</a>
+        <a href="#ruta"><span>06</span>Ruta</a>
+        <a href="#checklist"><span>07</span>Requisitos</a>
+        <a href="#riesgos"><span>08</span>Riesgos</a>
+        <a href="#modelo"><span>09</span>Operación</a>
+        <a href="#anexos"><span>10</span>Anexos</a>
+      </nav>
+    </div>
+
     <!-- ================= DIAGNÓSTICO ================= -->
     <section class="section" id="diagnostico">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">01 · Diagnóstico</span>
+            <span class="section-num" aria-hidden="true">01</span><span class="section-kicker">01 · Diagnóstico</span>
             <h2>Qué contienen los documentos y por qué no sirven todavía para una asociación</h2>
           </div>
           <p>
@@ -275,7 +320,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">02 · Marco jurídico</span>
+            <span class="section-num" aria-hidden="true">02</span><span class="section-kicker">02 · Marco jurídico</span>
             <h2>Normas colombianas que sostienen la estructura</h2>
           </div>
           <p>
@@ -429,7 +474,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">03 · Decisión estructural</span>
+            <span class="section-num" aria-hidden="true">03</span><span class="section-kicker">03 · Decisión estructural</span>
             <h2>Asociación, no sociedad: qué cambia y cómo se traduce</h2>
           </div>
           <p>
@@ -536,12 +581,19 @@
       </div>
     </section>
 
+    <figure class="quote-band">
+      <blockquote>
+        <p>“El remanente no se reparte: se destina a otra entidad sin ánimo de lucro de similar objeto.”</p>
+        <cite>Régimen de disolución · Estatutos</cite>
+      </blockquote>
+    </figure>
+
     <!-- ================= DOCUMENTOS ================= -->
     <section class="section" id="documentos">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">04 · Documentos base</span>
+            <span class="section-num" aria-hidden="true">04</span><span class="section-kicker">04 · Documentos base</span>
             <h2>Acta, estatutos y reglamento interno listos para revisión</h2>
           </div>
           <p>
@@ -1144,7 +1196,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">05 · Gobierno y estructura</span>
+            <span class="section-num" aria-hidden="true">05</span><span class="section-kicker">05 · Gobierno y estructura</span>
             <h2>Quién decide, quién ejecuta y quién controla</h2>
           </div>
           <p>
@@ -1306,7 +1358,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">06 · Puesta en marcha</span>
+            <span class="section-num" aria-hidden="true">06</span><span class="section-kicker">06 · Puesta en marcha</span>
             <h2>Ruta por fases, con entregables y evidencia</h2>
           </div>
           <p>
@@ -1483,7 +1535,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">07 · Requisitos</span>
+            <span class="section-num" aria-hidden="true">07</span><span class="section-kicker">07 · Requisitos</span>
             <h2>Checklist de constitución y operación</h2>
           </div>
           <p>
@@ -1662,7 +1714,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">08 · Riesgos y decisiones pendientes</span>
+            <span class="section-num" aria-hidden="true">08</span><span class="section-kicker">08 · Riesgos y decisiones pendientes</span>
             <h2>Lo que puede salir mal si se improvisa</h2>
           </div>
           <p>
@@ -1826,7 +1878,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">09 · Operación</span>
+            <span class="section-num" aria-hidden="true">09</span><span class="section-kicker">09 · Operación</span>
             <h2>Cómo operar sin convertir la asociación en un negocio informal</h2>
           </div>
           <p>
@@ -1910,6 +1962,16 @@
             </tbody>
           </table>
         </div>
+
+        <figure class="plate">
+          <img src="assets/brand/merch/kit.jpg" alt="Dotación institucional: polo, termo, pocillo, lapicero y carné con la marca de la asociación" width="1000" height="1000" loading="lazy" decoding="async">
+          <figcaption>
+            <span class="plate-label">Identidad aplicada</span>
+            <h3>La marca también se administra</h3>
+            <p>La dotación, las piezas institucionales y el uso de la marca siguen las mismas reglas de la operación: autorización previa, una sola identidad y trazabilidad de cada entrega.</p>
+            <a class="btn btn-sm" href="brand.html">Ver manual de marca</a>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -1918,7 +1980,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">10 · Anexos y plantillas</span>
+            <span class="section-num" aria-hidden="true">10</span><span class="section-kicker">10 · Anexos y plantillas</span>
             <h2>Formatos mínimos para empezar a operar</h2>
           </div>
           <p>
@@ -2017,7 +2079,7 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">11 · Preguntas frecuentes</span>
+            <span class="section-num" aria-hidden="true">11</span><span class="section-kicker">11 · Preguntas frecuentes</span>
             <h2>Dudas que suelen aparecer antes de firmar</h2>
           </div>
           <p>Respuestas generales para orientar la conversación con el abogado y el contador.</p>
