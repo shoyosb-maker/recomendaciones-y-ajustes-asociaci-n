@@ -57,4 +57,4 @@ El visor PDF utiliza PDF.js de Mozilla, distribuido bajo licencia Apache 2.0. La
 
 ## Privacidad
 
-No se incluyen en este repositorio el acta original en Word, la guía en PDF ni las capturas de WhatsApp, porque contienen información de terceros y posibles datos personales. Si se necesitan como anexos, deben revisarse y autorizarse antes de publicarse. En las imágenes de merchandising, el nombre y el código QR del carné aparecen difuminados por la misma razón.
+No se incluyen en este repositorio el acta original en Word, la guía en PDF ni las capturas de WhatsApp, porque contienen información de terceros y posibles datos personales. Si se necesitan como anexos, deben revisarse y autorizarse antes de publicarse.
