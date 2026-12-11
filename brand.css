@@ -1407,6 +1407,170 @@ html[data-theme="dark"] .bm-btn--primary:hover {
   font-size: 0.9rem;
 }
 
+/* ---------- Merchandising ---------- */
+.bm-merch {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1fr;
+  gap: 16px;
+}
+
+.bm-merch__card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  min-width: 0;
+}
+
+.bm-merch__stage {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 12px 12px;
+  background: var(--surface-alt);
+  border-radius: var(--radius-sm);
+}
+
+.bm-merch__stage figure {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+
+.bm-merch__stage svg {
+  width: 100%;
+  height: auto;
+  max-height: 265px;
+  filter: drop-shadow(0 12px 16px rgba(14, 18, 16, 0.14));
+}
+
+html[data-theme="dark"] .bm-merch__stage {
+  background: #333c34;
+}
+
+html[data-theme="dark"] .mug-body,
+html[data-theme="dark"] .pen-barrel {
+  stroke: #6d786d;
+}
+
+html[data-theme="dark"] .mug-rim,
+html[data-theme="dark"] .mug-handle-line {
+  stroke: #7a857a;
+}
+
+.bm-merch__stage--single svg {
+  max-height: 186px;
+}
+
+.bm-merch__stage figcaption {
+  margin-top: 8px;
+  font-size: 0.59rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.bm-merch__body h4 {
+  margin: 16px 0 6px;
+  font-size: 0.98rem;
+}
+
+.bm-spec-list {
+  margin: 4px 0 0;
+}
+
+.bm-spec-list div {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.bm-spec-list dt {
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  padding-top: 2px;
+}
+
+.bm-spec-list dd {
+  margin: 0;
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.garment {
+  fill: #f4f2ec;
+  stroke: #d5cfc1;
+  stroke-width: 2;
+}
+
+.garment-seam {
+  fill: none;
+  stroke: #ddd7c9;
+  stroke-width: 1.6;
+}
+
+.mug-body {
+  fill: #14171a;
+  stroke: #33383b;
+  stroke-width: 2;
+}
+
+.mug-rim {
+  fill: #1d2225;
+  stroke: #3b4045;
+  stroke-width: 2;
+}
+
+.mug-inner {
+  fill: #0a0c0d;
+}
+
+.mug-handle {
+  fill: none;
+  stroke: #181c1f;
+  stroke-width: 20;
+  stroke-linecap: round;
+}
+
+.mug-handle-line {
+  fill: none;
+  stroke: #3b4045;
+  stroke-width: 2;
+}
+
+.pen-barrel {
+  fill: #10140f;
+  stroke: #3a423a;
+  stroke-width: 1.5;
+}
+
+.pen-cap {
+  fill: var(--gold);
+}
+
+.pen-ring {
+  fill: var(--gold-soft);
+}
+
+.pen-tip {
+  fill: #c3c7cb;
+}
+
+.pen-clip {
+  fill: var(--gold-ink);
+}
+
 /* ---------- Glossary ---------- */
 .bm-glossary {
   margin: 16px 0 0;
@@ -1604,6 +1768,14 @@ html[data-theme="dark"] .bm-btn--primary:hover {
   .bm-wrong-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .bm-merch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bm-merch__card:first-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 900px) {
@@ -1749,6 +1921,18 @@ html[data-theme="dark"] .bm-btn--primary:hover {
 
   .bm-wrong-grid {
     grid-template-columns: 1fr;
+  }
+
+  .bm-merch {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bm-merch__card:first-child {
+    grid-column: auto;
+  }
+
+  .bm-merch__stage svg {
+    max-height: 220px;
   }
 
   .bm-logo-tile {
