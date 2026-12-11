@@ -14,7 +14,8 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 - Checklist interactivo de 41 requisitos.
 - Visor de PDF integrado con PDF.js para el acta, los estatutos, el reglamento y el documento completo.
 - Menú de navegación flotante que se despliega desde un botón circular.
-- Manual de marca Tecnología Eje Cafetero con símbolo, colorimetría, tipografía, componentes UI, aplicaciones, voz y descargas.- Riesgos, reglas de oro y requisitos por objetivo.
+- Manual de marca Tecnología Eje Cafetero con símbolo, colorimetría, tipografía, componentes UI, aplicaciones, voz y descargas.
+- Ejemplos de merchandising sobre productos: polo, pocillo, lapicero, termo, toalla, gorra y carné, con fichas de producción.- Riesgos, reglas de oro y requisitos por objetivo.
 - Plantillas, anexos y preguntas frecuentes.
 
 ## Archivos
@@ -26,6 +27,7 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 - `assets/pdf/`: acta, estatutos, reglamento y documento completo en PDF.
 - `brand.html`, `brand.css`, `brand.js`: manual de marca de Tecnología Eje Cafetero.
 - `assets/brand/`: símbolo, lockups horizontal e inverso, favicons, imagen Open Graph, banner y tokens de marca (`tecnologia-eje-tokens.css` / `.json`).
+- `assets/brand/merch/`: simulaciones de producto para la sección de merchandising (polo, pocillo, lapicero, termo, toalla, gorra, carné y conjunto de dotación).
 
 ## Cómo abrirlo
 
@@ -55,4 +57,4 @@ El visor PDF utiliza PDF.js de Mozilla, distribuido bajo licencia Apache 2.0. La
 
 ## Privacidad
 
-No se incluyen en este repositorio el acta original en Word, la guía en PDF ni las capturas de WhatsApp, porque contienen información de terceros y posibles datos personales. Si se necesitan como anexos, deben revisarse y autorizarse antes de publicarse.
+No se incluyen en este repositorio el acta original en Word, la guía en PDF ni las capturas de WhatsApp, porque contienen información de terceros y posibles datos personales. Si se necesitan como anexos, deben revisarse y autorizarse antes de publicarse. En las imágenes de merchandising, el nombre y el código QR del carné aparecen difuminados por la misma razón.
