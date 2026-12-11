@@ -1,0 +1,75 @@
+/* Tecnología Eje Cafetero — Tokens de marca v1.0
+   Asociación Gremial de Tecnología Eje Cafetero (ESAL)
+   Importe este archivo o copie las variables en su proyecto. */
+
+:root {
+  /* Oro Eje */
+  --tec-gold-50: #fbf6e6;
+  --tec-gold-100: #f6ebc5;
+  --tec-gold-200: #f2dc94;
+  --tec-gold-300: #ebc85c;
+  --tec-gold-400: #e2b63c;
+  --tec-gold-500: #d9a62e;
+  --tec-gold-600: #be8a1e;
+  --tec-gold-700: #9a6c14;
+  --tec-gold-800: #7a5310;
+  --tec-gold-900: #5a3c0b;
+
+  /* Verde Cafetal */
+  --tec-green-50: #eaf4ec;
+  --tec-green-100: #cfe6d3;
+  --tec-green-200: #a5d2ae;
+  --tec-green-300: #6fb881;
+  --tec-green-400: #3e9c57;
+  --tec-green-500: #127a34;
+  --tec-green-600: #0f6b2d;
+  --tec-green-700: #0a5a26;
+  --tec-green-800: #084a20;
+  --tec-green-900: #053417;
+
+  /* Neutros de marca */
+  --tec-silver: #c3c7cb;
+  --tec-silver-deep: #8b9095;
+  --tec-coffee: #7b4018;
+  --tec-coffee-soft: #b2733c;
+  --tec-ink: #0e1210;
+  --tec-paper: #f7f5f0;
+  --tec-paper-deep: #efeade;
+  --tec-line: #dcd6c8;
+
+  /* Semánticos */
+  --tec-primary: var(--tec-green-500);
+  --tec-primary-deep: var(--tec-green-700);
+  --tec-accent: var(--tec-gold-500);
+  --tec-accent-deep: var(--tec-gold-800);
+  --tec-accent-soft: var(--tec-gold-300);
+  --tec-on-primary: #ffffff;
+  --tec-on-accent: var(--tec-ink);
+
+  /* Gradientes oficiales (solo como acento) */
+  --tec-gradient-gold: linear-gradient(135deg, #d9a62e 0%, #f2c75c 100%);
+  --tec-gradient-green: linear-gradient(135deg, #0a5a26 0%, #3e9c57 100%);
+
+  /* Tipografía */
+  --tec-font-display: "Segoe UI Semibold", "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --tec-font-text: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --tec-font-editorial: Georgia, "Times New Roman", serif;
+
+  --tec-display-lg: 700 56px/64px var(--tec-font-display);
+  --tec-headline-xl: 700 40px/48px var(--tec-font-display);
+  --tec-headline-lg: 700 32px/40px var(--tec-font-display);
+  --tec-headline-md: 600 24px/32px var(--tec-font-display);
+  --tec-body-lg: 400 18px/28px var(--tec-font-text);
+  --tec-body-md: 400 16px/24px var(--tec-font-text);
+  --tec-body-sm: 400 14px/20px var(--tec-font-text);
+  --tec-label-md: 600 14px/20px var(--tec-font-text);
+  --tec-label-sm: 600 12px/16px var(--tec-font-text);
+  --tec-caption: 500 11px/14px var(--tec-font-text);
+
+  /* Forma y elevación */
+  --tec-radius-sm: 3px;
+  --tec-radius: 6px;
+  --tec-radius-lg: 10px;
+  --tec-shadow-sm: 0 1px 2px rgba(14, 18, 16, 0.06);
+  --tec-shadow: 0 10px 28px rgba(14, 18, 16, 0.08);
+}

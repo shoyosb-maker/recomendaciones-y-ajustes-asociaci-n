@@ -14,8 +14,7 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 - Checklist interactivo de 41 requisitos.
 - Visor de PDF integrado con PDF.js para el acta, los estatutos, el reglamento y el documento completo.
 - Menú de navegación flotante que se despliega desde un botón circular.
-- Brand hub Fundaserinco con logo, colorimetría, tipografía, componentes UI, aplicaciones y descargas.
-- Riesgos, reglas de oro y requisitos por objetivo.
+- Manual de marca Tecnología Eje Cafetero con símbolo, colorimetría, tipografía, componentes UI, aplicaciones, voz y descargas.- Riesgos, reglas de oro y requisitos por objetivo.
 - Plantillas, anexos y preguntas frecuentes.
 
 ## Archivos
@@ -23,10 +22,10 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 - `index.html`: contenido y estructura del sitio.
 - `styles.css`: diseño responsive, temas claro/oscuro e impresión.
 - `app.js`: pestañas, acordeones, búsqueda, checklist persistente, copiado y visor PDF.
-- `assets/`: fondo, logo, favicons y PDF.js.
+- `assets/`: fondo de página y PDF.js.
 - `assets/pdf/`: acta, estatutos, reglamento y documento completo en PDF.
-- `brand.html`, `brand.css`, `brand.js`: manual de marca y sistema de diseño Fundaserinco.
-- `assets/brand/`: logos, símbolos, favicons, imagen Open Graph y tokens de marca.
+- `brand.html`, `brand.css`, `brand.js`: manual de marca de Tecnología Eje Cafetero.
+- `assets/brand/`: símbolo, lockups horizontal e inverso, favicons, imagen Open Graph, banner y tokens de marca (`tecnologia-eje-tokens.css` / `.json`).
 
 ## Cómo abrirlo
 
@@ -34,7 +33,17 @@ Abra `index.html` en un navegador moderno. No requiere servidor ni dependencias.
 
 Para leer los documentos, use los botones **Ver PDF**. El visor integrado permite cambiar de página, ampliar, ajustar al ancho, descargar el archivo o abrirlo en una pestaña.
 
-Para consultar la identidad de marca, use el botón **Marca** del encabezado, el enlace **Marca** del menú flotante o la tarjeta **Manual de marca** en Anexos. El brand hub incluye descargas de logos, favicons y tokens CSS/JSON.
+Para consultar la identidad de marca, use el botón **Marca** del encabezado, el enlace **Marca** del menú flotante o la tarjeta **Manual de marca** en Anexos. El manual incluye descargas de lockups, símbolo, favicons, banner, imagen Open Graph y tokens CSS/JSON.
+
+## Identidad visual
+
+La marca **Tecnología Eje Cafetero** se construye con cuatro materiales del territorio y del oficio: engranaje de plata (industria), grano de café (territorio), cinta verde (crecimiento) y circuito dorado (tecnología). Paleta base:
+
+- Oro Eje `#D9A62E` / Oro Profundo `#8A6114`
+- Verde Cafetal `#127A34` / Verde Profundo `#0A5A26`
+- Tinta `#0E1210` y Papel `#F7F5F0`
+
+La tipografía es de sistema (Segoe UI para texto y titulares, Georgia para citas editoriales), de modo que no haya costos de licencia ni dependencias de red.
 
 ## Aviso legal
 

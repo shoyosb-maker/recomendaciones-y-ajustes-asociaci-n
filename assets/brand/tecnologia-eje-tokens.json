@@ -1,0 +1,74 @@
+{
+  "brand": "Tecnología Eje Cafetero",
+  "entity": "Asociación Gremial de Tecnología Eje Cafetero",
+  "version": "1.0",
+  "color": {
+    "gold": {
+      "50": "#FBF6E6",
+      "100": "#F6EBC5",
+      "200": "#F2DC94",
+      "300": "#EBC85C",
+      "400": "#E2B63C",
+      "500": "#D9A62E",
+      "600": "#BE8A1E",
+      "700": "#9A6C14",
+      "800": "#7A5310",
+      "900": "#5A3C0B"
+    },
+    "green": {
+      "50": "#EAF4EC",
+      "100": "#CFE6D3",
+      "200": "#A5D2AE",
+      "300": "#6FB881",
+      "400": "#3E9C57",
+      "500": "#127A34",
+      "600": "#0F6B2D",
+      "700": "#0A5A26",
+      "800": "#084A20",
+      "900": "#053417"
+    },
+    "neutral": {
+      "silver": "#C3C7CB",
+      "silverDeep": "#8B9095",
+      "coffee": "#7B4018",
+      "coffeeSoft": "#B2733C",
+      "ink": "#0E1210",
+      "paper": "#F7F5F0",
+      "paperDeep": "#EFEADE",
+      "line": "#DCD6C8"
+    },
+    "semantic": {
+      "primary": "#127A34",
+      "primaryDeep": "#0A5A26",
+      "accent": "#D9A62E",
+      "accentDeep": "#7A5310",
+      "onPrimary": "#FFFFFF",
+      "onAccent": "#0E1210"
+    }
+  },
+  "typography": {
+    "display": "\"Segoe UI Semibold\", \"Segoe UI\", \"Helvetica Neue\", Arial, system-ui, sans-serif",
+    "text": "\"Segoe UI\", \"Helvetica Neue\", Arial, system-ui, sans-serif",
+    "editorial": "Georgia, \"Times New Roman\", serif",
+    "scale": {
+      "displayLg": { "size": 56, "lineHeight": 64, "weight": 700 },
+      "headlineXl": { "size": 40, "lineHeight": 48, "weight": 700 },
+      "headlineLg": { "size": 32, "lineHeight": 40, "weight": 700 },
+      "headlineMd": { "size": 24, "lineHeight": 32, "weight": 600 },
+      "bodyLg": { "size": 18, "lineHeight": 28, "weight": 400 },
+      "bodyMd": { "size": 16, "lineHeight": 24, "weight": 400 },
+      "bodySm": { "size": 14, "lineHeight": 20, "weight": 400 },
+      "labelMd": { "size": 14, "lineHeight": 20, "weight": 600 },
+      "caption": { "size": 11, "lineHeight": 14, "weight": 500 }
+    }
+  },
+  "space": { "xs": 4, "sm": 8, "md": 16, "lg": 24, "xl": 40, "xxl": 64 },
+  "radius": { "sm": 3, "md": 6, "lg": 10 },
+  "assets": {
+    "symbol": "assets/brand/logo-asociacion.png",
+    "symbol512": "assets/brand/logo-simbolo-512.png",
+    "lockupLight": "assets/brand/logo-horizontal.png",
+    "lockupDark": "assets/brand/logo-horizontal-inverso.png",
+    "og": "assets/brand/og-asociacion.jpg"
+  }
+}

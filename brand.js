@@ -3,7 +3,7 @@
 
   var doc = document;
   var root = doc.documentElement;
-  var THEME_KEY = "fundaserinco-brand-theme";
+  var THEME_KEY = "tecnologia-eje-brand-theme";
   var toastTimer = null;
 
   function getStored(key) {
@@ -31,7 +31,7 @@
   }
 
   function showToast(message) {
-    var toast = $("#bhToast");
+    var toast = $("#bmToast");
     if (!toast) {
       return;
     }
@@ -49,7 +49,7 @@
     var theme = stored || (prefersDark ? "dark" : "light");
     root.setAttribute("data-theme", theme);
 
-    var button = $("#bhTheme");
+    var button = $("#bmTheme");
     if (!button) {
       return;
     }
@@ -72,8 +72,8 @@
   }
 
   function initNav() {
-    var button = $("#bhMenu");
-    var nav = $("#bhNav");
+    var button = $("#bmMenu");
+    var nav = $("#bmNav");
     if (!button || !nav) {
       return;
     }
@@ -155,7 +155,7 @@
   }
 
   function initScrollSpy() {
-    var links = $$(".bh-nav a[href^='#']");
+    var links = $$(".bm-nav a[href^='#']");
     if (!links.length || !("IntersectionObserver" in window)) {
       return;
     }
