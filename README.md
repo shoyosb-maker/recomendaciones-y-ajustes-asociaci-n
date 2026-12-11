@@ -17,7 +17,7 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 - Manual de marca Tecnología Eje Cafetero con símbolo, colorimetría, tipografía, componentes UI, aplicaciones, voz y descargas.
 - Ejemplos de merchandising sobre productos: polo, pocillo, lapicero, termo, toalla, gorra y carné, con fichas de producción.
 - Capa infográfica: portada editorial, secciones numeradas, mapa del documento, línea de tiempo, placas de imagen y cifras clave.
-- Paneles dorados, portada con medallón y mapa 3D del Eje Cafetero generado en Blender.
+- Paneles con marco dorado achaflanado, placa hexagonal de título, portada con medallón y mapa 3D del Eje Cafetero generado en Blender.
 - Riesgos, reglas de oro y requisitos por objetivo.
 - Plantillas, anexos y preguntas frecuentes.
 
@@ -26,7 +26,7 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 - `index.html`: contenido y estructura del sitio.
 - `styles.css`: base funcional (layout, componentes y visor PDF).
 - `infographic.css`: capa visual infográfica; se carga después de `styles.css`.
-- `goldframe.css`: sistema de paneles dorados, cintas de sección y portada con medallón.
+- `goldframe.css`: sistema de paneles con doble filete dorado achaflanado, placas hexagonales de título con alas diagonales y portada con medallón.
 - `app.js`: pestañas, acordeones, búsqueda, checklist persistente, copiado y visor PDF.
 - `assets/`: fondo de página y PDF.js.
 - `assets/map/`: mapa 3D del Eje Cafetero, franjas fotográficas de la portada y render en PNG/WebP.
@@ -39,7 +39,7 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 
 ## Cómo abrirlo
 
-Abra `index.html` en un navegador moderno. No requiere servidor ni dependencias. El diseño es oscuro por decisión de arte: la portada funciona como un medallón sobre fondo verde profundo y los contenidos se organizan en paneles con marco dorado.
+Abra `index.html` en un navegador moderno. No requiere servidor ni dependencias. El diseño es oscuro por decisión de arte: la portada funciona como un medallón sobre fondo verde profundo y los contenidos se organizan en paneles con marco dorado achaflanado y placa de título centrada en el borde superior.
 
 Para leer los documentos, use los botones **Ver PDF**. El visor integrado permite cambiar de página, ampliar, ajustar al ancho, descargar el archivo o abrirlo en una pestaña.
 

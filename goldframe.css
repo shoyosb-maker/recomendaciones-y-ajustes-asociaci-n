@@ -1663,6 +1663,195 @@ main > .section.gf-vision {
   }
 }
 
+/* =========================================================
+   Marco achaflanado y placa de título para todas las secciones
+   ========================================================= */
+
+main > .section {
+  --gf-pad-top: clamp(3.2rem, 4.6vw, 4.2rem);
+  padding-top: var(--gf-pad-top);
+}
+
+main > .section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 5px;
+  background: linear-gradient(180deg, #f6e8bd 0%, #c9a862 42%, #8a6a32 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  clip-path: polygon(34px 0, calc(100% - 34px) 0, 100% 34px, 100% calc(100% - 34px), calc(100% - 34px) 100%, 34px 100%, 0 calc(100% - 34px), 0 34px);
+  pointer-events: none;
+  opacity: 1;
+}
+
+main > .section::before {
+  content: "";
+  position: absolute;
+  inset: 15px;
+  z-index: 2;
+  padding: 1px;
+  border: 0;
+  background: linear-gradient(180deg, rgba(240, 222, 170, 0.8), rgba(150, 118, 58, 0.65));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 24px, 100% calc(100% - 24px), calc(100% - 24px) 100%, 24px 100%, 0 calc(100% - 24px), 0 24px);
+  pointer-events: none;
+}
+
+/* Placa: hexágono verde con filete dorado */
+.section-kicker,
+.gf-ribbon span {
+  color: #f4eeda;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.section-kicker {
+  top: calc(-1 * var(--gf-pad-top));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(76%, 760px);
+  padding: 10px 44px;
+  white-space: normal;
+  line-height: 1.35;
+  isolation: isolate;
+  background: none;
+  box-shadow: none;
+  clip-path: none;
+}
+
+.section-kicker::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #1d3225 0%, #0d1a12 62%, #0a1410 100%) center / calc(100% - 5px) calc(100% - 5px) no-repeat,
+    linear-gradient(180deg, #f6e8bd 0%, #c9a862 45%, #8a6a32 100%);
+  clip-path: polygon(26px 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 26px 100%, 0 50%);
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+  display: block;
+}
+
+.section-kicker::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: -86px;
+  right: -86px;
+  width: auto;
+  height: 12px;
+  margin-top: -6px;
+  background:
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc3MicgaGVpZ2h0PScxMicgdmlld0JveD0nMCAwIDcyIDEyJz48ZyBzdHJva2U9JyNjOWE4NjInIHN0cm9rZS13aWR0aD0nMS41JyBzdHJva2UtbGluZWNhcD0ncm91bmQnPjxwYXRoIGQ9J003IDExIEwxOSAxJy8+PHBhdGggZD0nTTI1IDExIEwzNyAxJy8+PHBhdGggZD0nTTQzIDExIEw1NSAxJy8+PC9nPjwvc3ZnPg==") left center / 72px 12px no-repeat,
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc3MicgaGVpZ2h0PScxMicgdmlld0JveD0nMCAwIDcyIDEyJz48ZyBzdHJva2U9JyNjOWE4NjInIHN0cm9rZS13aWR0aD0nMS41JyBzdHJva2UtbGluZWNhcD0ncm91bmQnPjxwYXRoIGQ9J003IDExIEwxOSAxJy8+PHBhdGggZD0nTTI1IDExIEwzNyAxJy8+PHBhdGggZD0nTTQzIDExIEw1NSAxJy8+PC9nPjwvc3ZnPg==") right center / 72px 12px no-repeat;
+  pointer-events: none;
+  display: block;
+}
+
+main > .section > .container {
+  z-index: 4;
+}
+
+.gf-ribbon {
+  width: min(80%, 820px);
+  z-index: 5;
+}
+
+.gf-ribbon span {
+  display: block;
+  background:
+    linear-gradient(180deg, #1d3225 0%, #0d1a12 62%, #0a1410 100%) center / calc(100% - 5px) calc(100% - 5px) no-repeat,
+    linear-gradient(180deg, #f6e8bd 0%, #c9a862 45%, #8a6a32 100%);
+  clip-path: polygon(26px 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 26px 100%, 0 50%);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+/* Alas: tres trazos diagonales a cada lado de la placa */
+.gf-ribbon::before,
+.gf-ribbon::after {
+  top: 50%;
+  height: 12px;
+  width: 72px;
+  margin-top: -6px;
+  transform: none;
+  clip-path: none;
+  opacity: 1;
+  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc3MicgaGVpZ2h0PScxMicgdmlld0JveD0nMCAwIDcyIDEyJz48ZyBzdHJva2U9JyNjOWE4NjInIHN0cm9rZS13aWR0aD0nMS41JyBzdHJva2UtbGluZWNhcD0ncm91bmQnPjxwYXRoIGQ9J003IDExIEwxOSAxJy8+PHBhdGggZD0nTTI1IDExIEwzNyAxJy8+PHBhdGggZD0nTTQzIDExIEw1NSAxJy8+PC9nPjwvc3ZnPg==") left center / 72px 12px no-repeat;
+  display: block;
+}
+
+.gf-ribbon::before {
+  right: 100%;
+  margin-right: 14px;
+  margin-left: 0;
+}
+
+.gf-ribbon::after {
+  left: 100%;
+  margin-left: 14px;
+  margin-right: 0;
+}
+
+@media (max-width: 1200px) {
+  .gf-ribbon::before,
+  .gf-ribbon::after,
+  .section-kicker::after {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  main > .section {
+    --gf-pad-top: 3rem;
+    padding-top: var(--gf-pad-top);
+  }
+
+  main > .section::after {
+    padding: 3px;
+    clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 20px);
+  }
+
+  main > .section::before {
+    inset: 9px;
+    clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0 calc(100% - 15px), 0 15px);
+  }
+
+  .section-kicker {
+    width: min(90%, 520px);
+    padding: 8px 26px;
+    font-size: 0.64rem;
+    letter-spacing: 0.12em;
+  }
+
+  .section-kicker::before {
+    display: block;
+    clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%);
+  }
+
+  .gf-ribbon {
+    width: min(92%, 520px);
+  }
+
+  .gf-ribbon span {
+    padding: 9px 26px;
+    clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0 50%);
+  }
+}
+
 /* ---------- Impresión ---------- */
 @media print {
   main > .section {
