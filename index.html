@@ -16,6 +16,7 @@
   <meta property="og:description" content="Estructura jurídica, acta de constitución, estatutos y puesta en marcha de una asociación gremial de tecnología en el Eje Cafetero.">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="infographic.css">
+  <link rel="stylesheet" href="goldframe.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -31,7 +32,6 @@
       </a>
 
       <div class="header-actions">
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar tema">&#127769;</button>
         <a class="btn btn-ghost no-print" href="brand.html" aria-label="Abrir manual de marca" title="Manual de marca">
           <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
             <circle cx="12" cy="12" r="9"></circle>
@@ -89,63 +89,96 @@
 
   <main id="contenido">
     <!-- ================= HERO ================= -->
+    <!-- ================= HERO ================= -->
     <section class="hero" id="inicio">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">Documento de trabajo · Armenia, Quindío</p>
-          <h1><span class="h1-line">De una S.A.S.</span> <span class="h1-line h1-line--serif"><em>a una asociación gremial</em></span> <span class="h1-line">con reglas claras.</span></h1>
-          <p class="hero-lead">
-            Reestructuración del acta de constitución, los estatutos, el reglamento interno
-            y la puesta en marcha de una entidad sin ánimo de lucro para articular a las
-            empresas y profesionales de tecnología del Eje Cafetero, con soporte en la
-            normativa colombiana y una ruta verificable de implementación.
-          </p>
-
-          <div class="hero-actions no-print">
-            <a class="btn btn-primary" href="#diagnostico">Ver diagnóstico</a>
-            <a class="btn" href="#documentos">Abrir documentos</a>
-            <button class="btn btn-ghost" type="button" data-pdf="assets/pdf/documento-completo.pdf" data-pdf-title="Documento completo">&#128196; Ver PDF completo</button>
-          </div>
-
-          <div class="hero-badges" aria-label="Marco general">
-            <span class="badge badge-green">ESAL sin ánimo de lucro</span>
-            <span class="badge">Código Civil colombiano</span>
-            <span class="badge">Decreto 2150 de 1995</span>
-            <span class="badge">Ley 1581 de 2012</span>
-          </div>
-
-          <ul class="medallions" aria-label="Ejes de la identidad">
-            <li>
-              <img src="assets/infographic/medallon-grano.webp" alt="" width="46" height="46" loading="lazy" decoding="async">
-              <span><strong>Territorio</strong><small>Café y paisaje</small></span>
-            </li>
-            <li>
-              <img src="assets/infographic/medallon-engranaje.webp" alt="" width="46" height="46" loading="lazy" decoding="async">
-              <span><strong>Industria</strong><small>Oficio técnico</small></span>
-            </li>
-            <li>
-              <img src="assets/infographic/medallon-circuito.webp" alt="" width="46" height="46" loading="lazy" decoding="async">
-              <span><strong>Tecnología</strong><small>Datos y conectividad</small></span>
-            </li>
-          </ul>
-
-          <ul class="hero-stats" aria-label="Cifras del documento">
-            <li><strong>47</strong><span>artículos de estatutos</span></li>
-            <li><strong>16</strong><span>artículos de reglamento</span></li>
-            <li><strong>6</strong><span>fases de puesta en marcha</span></li>
-            <li><strong>41</strong><span>requisitos verificables</span></li>
-          </ul>
+      <div class="container gf-hero">
+        <div class="gf-emblem" aria-hidden="true">
+          <img src="assets/brand/logo-asociacion.png" alt="" width="640" height="640" decoding="async">
         </div>
 
-        <div class="hero-visual">
-          <figure class="hero-figure">
-            <img src="assets/brand/brand-banner.jpg" alt="Composición de marca: engranaje, grano de café y circuito sobre el paisaje cafetero" width="768" height="768" decoding="async">
-            <figcaption><span>Eje Cafetero · Colombia</span><span>Expediente 2026</span></figcaption>
+        <p class="eyebrow">Documento de trabajo · Armenia, Quindío</p>
+        <h1><span class="h1-line">De una S.A.S.</span> <span class="h1-line h1-line--serif"><em>a una asociación gremial</em></span> <span class="h1-line">con reglas claras.</span></h1>
+        <p class="hero-lead">
+          Reestructuración del acta de constitución, los estatutos, el reglamento interno
+          y la puesta en marcha de una entidad sin ánimo de lucro para articular a las
+          empresas y profesionales de tecnología del Eje Cafetero, con soporte en la
+          normativa colombiana y una ruta verificable de implementación.
+        </p>
+
+        <div class="hero-actions no-print gf-pills">
+          <a class="btn" href="#diagnostico">
+            <span class="gf-pill__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            </span>
+            <span class="btn-label">Ver diagnóstico</span>
+          </a>
+          <a class="btn" href="#documentos">
+            <span class="gf-pill__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg>
+            </span>
+            <span class="btn-label">Abrir documentos</span>
+          </a>
+          <button class="btn" type="button" data-pdf="assets/pdf/documento-completo.pdf" data-pdf-title="Documento completo">
+            <span class="gf-pill__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h10v18H7z"/><path d="M10 8h4M10 12h4M10 16h2"/></svg>
+            </span>
+            <span class="btn-label">Ver PDF completo</span>
+          </button>
+        </div>
+
+        <div class="hero-badges" aria-label="Marco general">
+          <span class="badge badge-green">ESAL sin ánimo de lucro</span>
+          <span class="badge">Código Civil colombiano</span>
+          <span class="badge">Decreto 2150 de 1995</span>
+          <span class="badge">Ley 1581 de 2012</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VISIÓN GENERAL ================= -->
+    <section class="section gf-panel gf-vision" id="vision">
+      <div class="container">
+        <div class="gf-ribbon"><span>Visión general y métricas clave</span></div>
+        <p class="gf-vision__lead">
+          El expediente cubre tres departamentos y se traduce en un paquete verificable de
+          estatutos, reglamento, ruta y requisitos para constituir la asociación.
+        </p>
+
+        <div class="gf-vision__grid">
+          <div class="gf-metric gf-metric--tl">
+            <strong>47</strong>
+            <span>Artículos de estatutos</span>
+          </div>
+          <div class="gf-metric gf-metric--tr">
+            <strong>16</strong>
+            <span>Artículos de reglamento</span>
+          </div>
+
+          <figure class="gf-map">
+            <div class="gf-map__stage">
+              <img src="assets/map/mapa-eje-cafetero.webp" alt="Mapa en relieve del Eje Cafetero con Caldas, Risaralda y Quindío" width="1400" height="1400" loading="lazy" decoding="async">
+              <span class="gf-map__dept" style="left:56.2%;top:35.5%"><b>Caldas</b><small>Manizales</small></span>
+              <span class="gf-map__dept" style="left:34.3%;top:45.5%"><b>Risaralda</b><small>Pereira</small></span>
+              <span class="gf-map__dept" style="left:43%;top:67.8%"><b>Quindío</b><small>Armenia</small></span>
+            </div>
+            <figcaption>Cobertura regional · Eje Cafetero</figcaption>
           </figure>
 
-          <aside class="hero-card" aria-labelledby="estado-proyecto">
-          <h2 id="estado-proyecto">Estado actual del proyecto</h2>
-          <p>Lo que hay, lo que falta y la decisión que no conviene aplazar.</p>
+          <div class="gf-metric gf-metric--bl">
+            <strong>6</strong>
+            <span>Fases de puesta en marcha</span>
+          </div>
+          <div class="gf-metric gf-metric--br">
+            <strong>41</strong>
+            <span>Requisitos verificables</span>
+          </div>
+        </div>
+
+        <div class="gf-status" aria-labelledby="estado-proyecto">
+          <div class="gf-status__head">
+            <h2 id="estado-proyecto">Estado actual del proyecto</h2>
+            <p>Lo que hay, lo que falta y la decisión que no conviene aplazar.</p>
+          </div>
           <ul class="hero-list">
             <li>
               <span class="dot red" aria-hidden="true">1</span>
@@ -168,7 +201,6 @@
               <span><b>Riesgo inmediato: entrega documental</b><small>No enviar documentos firmados ni prometer servicios a terceros antes de constituir.</small></span>
             </li>
           </ul>
-          </aside>
         </div>
       </div>
     </section>
@@ -600,6 +632,22 @@
             Los textos usan campos entre corchetes para que el grupo los diligencie. Active el resaltado
             de campos pendientes y revise cada artículo con el abogado y el contador antes de firmar.
           </p>
+        </div>
+
+        <div class="gf-chart" aria-label="Distribución de los 47 artículos por título">
+          <div class="gf-chart__head">
+            <span class="gf-chart__kicker">Radiografía de los estatutos</span>
+            <h3>47 artículos en 7 títulos</h3>
+          </div>
+          <div class="gf-chart__bars">
+            <div class="gf-bar"><span class="gf-bar__label">I · Disposiciones generales</span><span class="gf-bar__track"><i style="--pct:82%"></i></span><span class="gf-bar__val">9</span></div>
+            <div class="gf-bar"><span class="gf-bar__label">II · Patrimonio</span><span class="gf-bar__track"><i style="--pct:64%"></i></span><span class="gf-bar__val">7</span></div>
+            <div class="gf-bar"><span class="gf-bar__label">III · Asociados</span><span class="gf-bar__track"><i style="--pct:82%"></i></span><span class="gf-bar__val">9</span></div>
+            <div class="gf-bar"><span class="gf-bar__label">IV · Gobierno</span><span class="gf-bar__track"><i style="--pct:100%"></i></span><span class="gf-bar__val">11</span></div>
+            <div class="gf-bar"><span class="gf-bar__label">V · Disciplinario</span><span class="gf-bar__track"><i style="--pct:27%"></i></span><span class="gf-bar__val">3</span></div>
+            <div class="gf-bar"><span class="gf-bar__label">VI · Reforma y disolución</span><span class="gf-bar__track"><i style="--pct:36%"></i></span><span class="gf-bar__val">4</span></div>
+            <div class="gf-bar"><span class="gf-bar__label">VII · Conflictos y finales</span><span class="gf-bar__track"><i style="--pct:36%"></i></span><span class="gf-bar__val">4</span></div>
+          </div>
         </div>
 
         <div class="tabs" role="tablist" aria-label="Documentos de la asociación">

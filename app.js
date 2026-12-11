@@ -50,8 +50,7 @@
 
   /* ---------- Tema claro / oscuro ---------- */
   function initTheme() {
-    var stored = safeGet(STORAGE.theme);
-    var theme = stored || "dark";
+    var theme = "dark";
     root.setAttribute("data-theme", theme);
 
     var button = $("#themeToggle");

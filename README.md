@@ -16,7 +16,9 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 - Menú de navegación flotante que se despliega desde un botón circular.
 - Manual de marca Tecnología Eje Cafetero con símbolo, colorimetría, tipografía, componentes UI, aplicaciones, voz y descargas.
 - Ejemplos de merchandising sobre productos: polo, pocillo, lapicero, termo, toalla, gorra y carné, con fichas de producción.
-- Capa infográfica: portada editorial, secciones numeradas, mapa del documento, línea de tiempo, placas de imagen y cifras clave.- Riesgos, reglas de oro y requisitos por objetivo.
+- Capa infográfica: portada editorial, secciones numeradas, mapa del documento, línea de tiempo, placas de imagen y cifras clave.
+- Paneles dorados, portada con medallón y mapa 3D del Eje Cafetero generado en Blender.
+- Riesgos, reglas de oro y requisitos por objetivo.
 - Plantillas, anexos y preguntas frecuentes.
 
 ## Archivos
@@ -24,9 +26,12 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 - `index.html`: contenido y estructura del sitio.
 - `styles.css`: base funcional (layout, componentes y visor PDF).
 - `infographic.css`: capa visual infográfica; se carga después de `styles.css`.
+- `goldframe.css`: sistema de paneles dorados, cintas de sección y portada con medallón.
 - `app.js`: pestañas, acordeones, búsqueda, checklist persistente, copiado y visor PDF.
 - `assets/`: fondo de página y PDF.js.
-- `assets/infographic/`: recortes del símbolo usados como medallones y texturas.
+- `assets/map/`: mapa 3D del Eje Cafetero, franjas fotográficas de la portada y render en PNG/WebP.
+- `tools/mapa-3d.py`: script de Blender 5.3 que genera el mapa a partir del GeoJSON de departamentos.
+- `tools/colombia-departamentos.geojson`: geometría pública de los departamentos usada para el mapa.
 - `assets/pdf/`: acta, estatutos, reglamento y documento completo en PDF.
 - `brand.html`, `brand.css`, `brand.js`: manual de marca de Tecnología Eje Cafetero.
 - `assets/brand/`: símbolo, lockups horizontal e inverso, favicons, imagen Open Graph, banner y tokens de marca (`tecnologia-eje-tokens.css` / `.json`).
@@ -34,11 +39,21 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 
 ## Cómo abrirlo
 
-Abra `index.html` en un navegador moderno. No requiere servidor ni dependencias. El sitio abre en tema oscuro; el botón de tema cambia a la versión «papel» en tonos crema.
+Abra `index.html` en un navegador moderno. No requiere servidor ni dependencias. El diseño es oscuro por decisión de arte: la portada funciona como un medallón sobre fondo verde profundo y los contenidos se organizan en paneles con marco dorado.
 
 Para leer los documentos, use los botones **Ver PDF**. El visor integrado permite cambiar de página, ampliar, ajustar al ancho, descargar el archivo o abrirlo en una pestaña.
 
 Para consultar la identidad de marca, use el botón **Marca** del encabezado, el enlace **Marca** del menú flotante o la tarjeta **Manual de marca** en Anexos. El manual incluye descargas de lockups, símbolo, favicons, banner, imagen Open Graph y tokens CSS/JSON.
+
+## Mapa 3D
+
+El mapa de la portada se genera con **Blender 5.3** a partir de la geometría de Caldas, Risaralda y Quindío:
+
+```bash
+blender -b -P tools/mapa-3d.py
+```
+
+El script crea el terreno con relieve procedural, el borde dorado y la base circular, y guarda `assets/map/mapa-eje-cafetero.png`. La versión que usa la página es `assets/map/mapa-eje-cafetero.webp`. Si se cambia el encuadre, conviene actualizar los porcentajes de las etiquetas de los departamentos en `index.html`.
 
 ## Identidad visual
 
@@ -56,7 +71,7 @@ Este sitio es un documento de trabajo y una guía de estructuración. No sustitu
 
 ## Créditos
 
-El visor PDF utiliza PDF.js de Mozilla, distribuido bajo licencia Apache 2.0. La licencia está en `assets/pdfjs/LICENSE`.
+El visor PDF utiliza PDF.js de Mozilla, distribuido bajo licencia Apache 2.0. La licencia está en `assets/pdfjs/LICENSE`. La geometría de los departamentos proviene de un GeoJSON público de Colombia incluido en `tools/`; verifique su licencia antes de redistribuirlo por fuera de este proyecto.
 
 ## Privacidad
 
