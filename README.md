@@ -12,6 +12,7 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 - Estructura de gobierno con junta directiva provisional.
 - Ruta de puesta en marcha por fases.
 - Checklist interactivo de 41 requisitos.
+- Visor de PDF integrado con PDF.js para el acta, los estatutos, el reglamento y el documento completo.
 - Riesgos, reglas de oro y requisitos por objetivo.
 - Plantillas, anexos y preguntas frecuentes.
 
@@ -19,18 +20,23 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 
 - `index.html`: contenido y estructura del sitio.
 - `styles.css`: diseño responsive, temas claro/oscuro e impresión.
-- `app.js`: pestañas, acordeones, búsqueda, checklist persistente, copiado e impresión.
-- `assets/`: fondo, logo y favicons.
+- `app.js`: pestañas, acordeones, búsqueda, checklist persistente, copiado y visor PDF.
+- `assets/`: fondo, logo, favicons y PDF.js.
+- `assets/pdf/`: acta, estatutos, reglamento y documento completo en PDF.
 
 ## Cómo abrirlo
 
 Abra `index.html` en un navegador moderno. No requiere servidor ni dependencias.
 
-Para imprimir o guardar como PDF, use el botón **Imprimir / PDF**. El modo impresión oculta la navegación y muestra los documentos completos.
+Para leer los documentos, use los botones **Ver PDF**. El visor integrado permite cambiar de página, ampliar, ajustar al ancho, descargar el archivo o abrirlo en una pestaña.
 
 ## Aviso legal
 
 Este sitio es un documento de trabajo y una guía de estructuración. No sustituye la revisión de un abogado con experiencia en entidades sin ánimo de lucro ni la de un contador público matriculado. Antes de firmar, registrar o entregar documentos a terceros, valide el paquete con profesionales y con la Cámara de Comercio de Armenia y del Quindío.
+
+## Créditos
+
+El visor PDF utiliza PDF.js de Mozilla, distribuido bajo licencia Apache 2.0. La licencia está en `assets/pdfjs/LICENSE`.
 
 ## Privacidad
 

@@ -432,41 +432,355 @@
     });
   }
 
-  /* ---------- Impresión ---------- */
-  function initPrint() {
-    var buttons = $$("[data-print]");
-    if (!buttons.length) {
+  /* ---------- Visor de PDF ---------- */
+  function initPdfViewer() {
+    var modal = $("#pdfModal");
+    if (!modal) {
       return;
     }
 
-    var opened = [];
+    var canvas = $("#pdfCanvas");
+    var wrap = $("#pdfCanvasWrap");
+    var status = $("#pdfStatus");
+    var pageInfo = $("#pdfPageInfo");
+    var prev = $("#pdfPrev");
+    var next = $("#pdfNext");
+    var zoomOut = $("#pdfZoomOut");
+    var zoomIn = $("#pdfZoomIn");
+    var fit = $("#pdfFit");
+    var frame = $("#pdfFrame");
+    var viewerBar = $(".pdf-viewer-bar", modal);
+    var title = $("#pdfModalTitle");
+    var download = $("#pdfDownload");
+    var open = $("#pdfOpen");
+    var closeButtons = $$("[data-close-pdf]", modal);
+    var lastFocus = null;
+    var currentSrc = "";
+    var pdfDoc = null;
+    var pageNum = 1;
+    var scale = 1.2;
+    var renderTask = null;
+    var fitMode = true;
+    var resizeTimer = null;
+    var loadToken = 0;
 
-    function openAll() {
-      opened = $$("details").filter(function (detail) {
-        return !detail.open;
-      });
-      opened.forEach(function (detail) {
-        detail.open = true;
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "assets/pdfjs/pdf.worker.min.js";
+    }
+
+    function setStatus(message) {
+      if (!status) {
+        return;
+      }
+      status.textContent = message;
+      status.hidden = !message;
+    }
+
+    function updateControls() {
+      var total = pdfDoc ? pdfDoc.numPages : 0;
+      if (pageInfo) {
+        pageInfo.textContent = total ? "Página " + pageNum + " de " + total : "Página 1 de 1";
+      }
+      if (prev) {
+        prev.disabled = !pdfDoc || pageNum <= 1;
+      }
+      if (next) {
+        next.disabled = !pdfDoc || pageNum >= total;
+      }
+      if (zoomOut) {
+        zoomOut.disabled = !pdfDoc;
+      }
+      if (zoomIn) {
+        zoomIn.disabled = !pdfDoc;
+      }
+      if (fit) {
+        fit.disabled = !pdfDoc;
+      }
+    }
+
+    function useFallback(src, message) {
+      if (viewerBar) {
+        viewerBar.hidden = true;
+      }
+      if (wrap) {
+        wrap.hidden = true;
+      }
+      if (frame) {
+        frame.hidden = false;
+        frame.src = src;
+      }
+      setStatus("");
+      if (message) {
+        showToast(message);
+      }
+    }
+
+    function cancelRender() {
+      if (renderTask) {
+        try {
+          renderTask.cancel();
+        } catch (error) {
+          /* La tarea ya terminó. */
+        }
+        renderTask = null;
+      }
+    }
+
+    function renderPage() {
+      if (!pdfDoc || !canvas) {
+        return;
+      }
+
+      cancelRender();
+      setStatus("Cargando página…");
+
+      pdfDoc.getPage(pageNum).then(function (page) {
+        var base = page.getViewport({ scale: 1 });
+
+        if (fitMode) {
+          var availableWidth = Math.max(240, (wrap ? wrap.clientWidth : 760) - 56);
+          scale = availableWidth / base.width;
+        }
+
+        scale = Math.min(3, Math.max(0.4, scale));
+
+        var viewport = page.getViewport({ scale: scale });
+        var outputScale = window.devicePixelRatio || 1;
+
+        canvas.width = Math.floor(viewport.width * outputScale);
+        canvas.height = Math.floor(viewport.height * outputScale);
+        canvas.style.width = Math.floor(viewport.width) + "px";
+        canvas.style.height = Math.floor(viewport.height) + "px";
+
+        var context = canvas.getContext("2d");
+        var transform = outputScale !== 1 ? [outputScale, 0, 0, outputScale, 0, 0] : null;
+
+        renderTask = page.render({
+          canvasContext: context,
+          transform: transform,
+          viewport: viewport
+        });
+
+        return renderTask.promise.then(function () {
+          setStatus("");
+          updateControls();
+        });
+      }).catch(function (error) {
+        if (error && error.name === "RenderingCancelledException") {
+          return;
+        }
+        useFallback(currentSrc, "No se pudo renderizar el PDF. Use Descargar o Abrir en pestaña.");
       });
     }
 
-    function restore() {
-      opened.forEach(function (detail) {
-        detail.open = false;
+    function loadPdf(src) {
+      var token = ++loadToken;
+      currentSrc = src;
+      pageNum = 1;
+      scale = 1.2;
+      fitMode = true;
+
+      if (pdfDoc) {
+        pdfDoc.destroy();
+        pdfDoc = null;
+      }
+
+      if (viewerBar) {
+        viewerBar.hidden = false;
+      }
+      if (wrap) {
+        wrap.hidden = false;
+      }
+      if (frame) {
+        frame.hidden = true;
+        frame.src = "about:blank";
+      }
+
+      setStatus("Cargando documento…");
+      updateControls();
+
+      if (!window.pdfjsLib) {
+        useFallback(src, "El visor integrado no está disponible. Se abrirá el visor del navegador.");
+        return;
+      }
+
+      window.pdfjsLib.getDocument(src).promise.then(function (pdf) {
+        if (token !== loadToken) {
+          pdf.destroy();
+          return;
+        }
+        pdfDoc = pdf;
+        pageNum = 1;
+        updateControls();
+        renderPage();
+      }).catch(function () {
+        if (token !== loadToken) {
+          return;
+        }
+        useFallback(src, "No se pudo cargar el visor integrado. Use Descargar o Abrir en pestaña.");
       });
-      opened = [];
     }
 
-    buttons.forEach(function (button) {
+    function close() {
+      if (modal.hidden) {
+        return;
+      }
+
+      modal.hidden = true;
+      doc.body.classList.remove("pdf-open");
+      loadToken += 1;
+      cancelRender();
+
+      if (pdfDoc) {
+        pdfDoc.destroy();
+        pdfDoc = null;
+      }
+
+      if (canvas) {
+        canvas.width = 0;
+        canvas.height = 0;
+        canvas.style.width = "";
+        canvas.style.height = "";
+      }
+
+      if (frame) {
+        frame.src = "about:blank";
+        frame.hidden = true;
+      }
+
+      if (wrap) {
+        wrap.hidden = false;
+      }
+      if (viewerBar) {
+        viewerBar.hidden = false;
+      }
+
+      setStatus("");
+      if (lastFocus && typeof lastFocus.focus === "function") {
+        lastFocus.focus();
+      }
+    }
+
+    function openPdf(button) {
+      var src = button.getAttribute("data-pdf");
+      if (!src) {
+        return;
+      }
+
+      var label = button.getAttribute("data-pdf-title") || "Documento";
+      var filename = src.split("/").pop();
+
+      lastFocus = button;
+      title.textContent = label;
+      download.href = src;
+      download.setAttribute("download", filename);
+      open.href = src;
+      modal.hidden = false;
+      doc.body.classList.add("pdf-open");
+
+      var closeButton = $("[data-close-pdf]", modal);
+      if (closeButton) {
+        closeButton.focus();
+      }
+
+      window.setTimeout(function () {
+        loadPdf(src);
+      }, 60);
+    }
+
+    $$("[data-pdf]").forEach(function (button) {
       button.addEventListener("click", function () {
-        openAll();
-        window.print();
-        window.setTimeout(restore, 500);
+        openPdf(button);
       });
     });
 
-    window.addEventListener("beforeprint", openAll);
-    window.addEventListener("afterprint", restore);
+    closeButtons.forEach(function (button) {
+      button.addEventListener("click", close);
+    });
+
+    if (prev) {
+      prev.addEventListener("click", function () {
+        if (!pdfDoc || pageNum <= 1) {
+          return;
+        }
+        pageNum -= 1;
+        renderPage();
+        if (wrap) {
+          wrap.scrollTop = 0;
+        }
+      });
+    }
+
+    if (next) {
+      next.addEventListener("click", function () {
+        if (!pdfDoc || pageNum >= pdfDoc.numPages) {
+          return;
+        }
+        pageNum += 1;
+        renderPage();
+        if (wrap) {
+          wrap.scrollTop = 0;
+        }
+      });
+    }
+
+    if (zoomOut) {
+      zoomOut.addEventListener("click", function () {
+        if (!pdfDoc) {
+          return;
+        }
+        fitMode = false;
+        scale = Math.max(0.4, scale - 0.15);
+        renderPage();
+      });
+    }
+
+    if (zoomIn) {
+      zoomIn.addEventListener("click", function () {
+        if (!pdfDoc) {
+          return;
+        }
+        fitMode = false;
+        scale = Math.min(3, scale + 0.15);
+        renderPage();
+      });
+    }
+
+    if (fit) {
+      fit.addEventListener("click", function () {
+        if (!pdfDoc) {
+          return;
+        }
+        fitMode = true;
+        renderPage();
+      });
+    }
+
+    window.addEventListener("resize", function () {
+      if (modal.hidden || !pdfDoc || !fitMode) {
+        return;
+      }
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(renderPage, 150);
+    });
+
+    doc.addEventListener("keydown", function (event) {
+      if (modal.hidden) {
+        return;
+      }
+
+      if (event.key === "Escape") {
+        close();
+      } else if (event.key === "ArrowLeft" && pdfDoc && pageNum > 1) {
+        event.preventDefault();
+        pageNum -= 1;
+        renderPage();
+      } else if (event.key === "ArrowRight" && pdfDoc && pageNum < pdfDoc.numPages) {
+        event.preventDefault();
+        pageNum += 1;
+        renderPage();
+      }
+    });
   }
 
   /* ---------- Toast ---------- */
@@ -504,7 +818,7 @@
     initSearch();
     initAccordions();
     initCopyButtons();
-    initPrint();
+    initPdfViewer();
     initYear();
   }
 

@@ -42,9 +42,9 @@
 
       <div class="header-actions">
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar tema">&#127769;</button>
-        <button class="btn btn-ghost no-print" type="button" data-print aria-label="Imprimir o guardar como PDF" title="Imprimir o guardar como PDF">
-          <span aria-hidden="true">&#128424;</span>
-          <span class="btn-label">Imprimir</span>
+        <button class="btn btn-ghost no-print" type="button" data-pdf="assets/pdf/documento-completo.pdf" data-pdf-title="Documento completo" aria-label="Ver documento completo en PDF" title="Ver documento completo en PDF">
+          <span aria-hidden="true">&#128196;</span>
+          <span class="btn-label">Ver PDF</span>
         </button>
         <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Abrir menú">
           <span aria-hidden="true">&#9776;</span>
@@ -73,7 +73,7 @@
           <div class="hero-actions no-print">
             <a class="btn btn-primary" href="#diagnostico">Ver diagnóstico</a>
             <a class="btn" href="#documentos">Abrir documentos</a>
-            <button class="btn btn-ghost" type="button" data-print>&#128424; Imprimir / PDF</button>
+            <button class="btn btn-ghost" type="button" data-pdf="assets/pdf/documento-completo.pdf" data-pdf-title="Documento completo">&#128196; Ver PDF completo</button>
           </div>
 
           <div class="hero-badges" aria-label="Marco general">
@@ -529,7 +529,7 @@
         <div class="tab-panel" id="panelActa" role="tabpanel" aria-labelledby="tabBtnActa">
           <div class="doc-toolbar no-print">
             <button class="btn btn-sm" type="button" id="draftToggle" aria-pressed="false">Resaltar campos por diligenciar</button>
-            <button class="btn btn-sm" type="button" data-print>&#128424; Imprimir</button>
+            <button class="btn btn-sm" type="button" data-pdf="assets/pdf/acta-constitucion.pdf" data-pdf-title="Acta de constitución">&#128196; Ver PDF</button>
             <button class="btn btn-sm" type="button" data-copy-target="actaDoc">Copiar texto</button>
             <button class="btn btn-sm" type="button" data-expand-all>Abrir todo</button>
             <button class="btn btn-sm" type="button" data-collapse-all>Cerrar todo</button>
@@ -784,7 +784,7 @@
 
         <div class="tab-panel" id="panelEstatutos" role="tabpanel" aria-labelledby="tabBtnEstatutos" hidden>
           <div class="doc-toolbar no-print">
-            <button class="btn btn-sm" type="button" data-print>&#128424; Imprimir</button>
+            <button class="btn btn-sm" type="button" data-pdf="assets/pdf/estatutos.pdf" data-pdf-title="Estatutos">&#128196; Ver PDF</button>
             <button class="btn btn-sm" type="button" data-copy-target="estatutosDoc">Copiar texto</button>
             <button class="btn btn-sm" type="button" data-expand-all>Abrir todo</button>
             <button class="btn btn-sm" type="button" data-collapse-all>Cerrar todo</button>
@@ -1022,7 +1022,7 @@
 
         <div class="tab-panel" id="panelReglamento" role="tabpanel" aria-labelledby="tabBtnReglamento" hidden>
           <div class="doc-toolbar no-print">
-            <button class="btn btn-sm" type="button" data-print>&#128424; Imprimir</button>
+            <button class="btn btn-sm" type="button" data-pdf="assets/pdf/reglamento-interno.pdf" data-pdf-title="Reglamento interno">&#128196; Ver PDF</button>
             <button class="btn btn-sm" type="button" data-copy-target="reglamentoDoc">Copiar texto</button>
             <button class="btn btn-sm" type="button" data-expand-all>Abrir todo</button>
             <button class="btn btn-sm" type="button" data-collapse-all>Cerrar todo</button>
@@ -2132,8 +2132,41 @@
     </div>
   </footer>
 
+  <div class="pdf-modal" id="pdfModal" hidden>
+    <div class="pdf-modal__backdrop" data-close-pdf></div>
+    <div class="pdf-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+      <div class="pdf-modal__header">
+        <div>
+          <span class="pdf-modal__kicker">Documento PDF</span>
+          <h2 id="pdfModalTitle">Visor de documentos</h2>
+        </div>
+        <div class="pdf-modal__actions">
+          <a class="btn btn-sm" id="pdfDownload" href="#" download>Descargar</a>
+          <a class="btn btn-sm" id="pdfOpen" href="#" target="_blank" rel="noopener">Abrir en pestaña</a>
+          <button class="icon-btn" type="button" data-close-pdf aria-label="Cerrar visor">&#10005;</button>
+        </div>
+      </div>
+      <div class="pdf-viewer-bar">
+        <button class="icon-btn" type="button" id="pdfPrev" aria-label="Página anterior">&#8592;</button>
+        <span class="pdf-page-info" id="pdfPageInfo">Página 1 de 1</span>
+        <button class="icon-btn" type="button" id="pdfNext" aria-label="Página siguiente">&#8594;</button>
+        <span class="spacer"></span>
+        <button class="btn btn-sm" type="button" id="pdfZoomOut" aria-label="Reducir tamaño">&#8722;</button>
+        <button class="btn btn-sm" type="button" id="pdfZoomIn" aria-label="Ampliar tamaño">+</button>
+        <button class="btn btn-sm" type="button" id="pdfFit">Ajustar</button>
+      </div>
+      <div class="pdf-canvas-wrap" id="pdfCanvasWrap">
+        <canvas id="pdfCanvas" aria-label="Página del documento PDF"></canvas>
+        <p class="pdf-status" id="pdfStatus">Cargando documento…</p>
+      </div>
+      <iframe id="pdfFrame" title="Visor de PDF" src="about:blank" hidden></iframe>
+      <p class="pdf-modal__note">Visor PDF integrado. También puede descargar el archivo o abrirlo en una pestaña.</p>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="assets/pdfjs/pdf.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
