@@ -13,6 +13,7 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 - Ruta de puesta en marcha por fases.
 - Checklist interactivo de 41 requisitos.
 - Visor de PDF integrado con PDF.js para el acta, los estatutos, el reglamento y el documento completo.
+- Menú de navegación flotante que se despliega desde un botón circular.
 - Riesgos, reglas de oro y requisitos por objetivo.
 - Plantillas, anexos y preguntas frecuentes.
 

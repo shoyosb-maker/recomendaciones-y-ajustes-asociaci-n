@@ -247,6 +247,7 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
+  margin-left: auto;
 }
 
 .icon-btn,
@@ -298,6 +299,146 @@ button {
 
 .nav-toggle {
   display: none;
+}
+
+/* ---------- Menú flotante ---------- */
+.floating-menu-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 24px;
+  z-index: 160;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.floating-menu-toggle:hover {
+  background: var(--surface-2);
+}
+
+.floating-menu-toggle svg {
+  width: 24px;
+  height: 24px;
+}
+
+.floating-menu-toggle .icon-close {
+  display: none;
+}
+
+.floating-menu-toggle[aria-expanded="true"] .icon-menu {
+  display: none;
+}
+
+.floating-menu-toggle[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+.floating-menu {
+  position: fixed;
+  right: 18px;
+  bottom: 94px;
+  z-index: 150;
+  width: 300px;
+  max-height: min(70vh, 620px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+}
+
+.floating-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.floating-menu__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.floating-menu__kicker {
+  display: block;
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.floating-menu__header strong {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.floating-menu__nav {
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.floating-menu__nav a {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 9px 10px;
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.floating-menu__nav a span {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.floating-menu__nav a:hover,
+.floating-menu__nav a.is-active {
+  background: var(--surface-2);
+  color: var(--brand);
+}
+
+.floating-menu__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+}
+
+.floating-menu__footer a {
+  color: var(--muted);
+  font-size: 0.76rem;
+  text-decoration: none;
+}
+
+.floating-menu__footer a:hover {
+  color: var(--brand);
 }
 
 .reading-progress {
@@ -1977,6 +2118,20 @@ body.pdf-open {
   .pdf-canvas-wrap {
     padding: 8px;
   }
+
+  .floating-menu-toggle {
+    right: 14px;
+    bottom: 14px;
+    width: 54px;
+    height: 54px;
+  }
+
+  .floating-menu {
+    right: 14px;
+    bottom: 80px;
+    width: calc(100% - 28px);
+    max-height: 65vh;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2048,7 +2203,9 @@ body.pdf-open {
   .footer,
   .reading-progress,
   .toast,
-  .pdf-modal {
+  .pdf-modal,
+  .floating-menu,
+  .floating-menu-toggle {
     display: none !important;
   }
 
