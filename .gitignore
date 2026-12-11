@@ -1,0 +1,15 @@
+# Documentos fuente y capturas con posibles datos personales.
+# No se publican en el repositorio; se conservan solo en el equipo local.
+/*.doc
+/*.docx
+/*.pdf
+/*.jpeg
+/*.jpg
+/*.png
+
+# Archivos temporales de previsualización.
+_preview-*.png
+
+# Sistema operativo y editores.
+Thumbs.db
+.DS_Store
