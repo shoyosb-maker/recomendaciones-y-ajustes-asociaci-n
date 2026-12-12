@@ -92,7 +92,7 @@ max_radius = max((((lon - lon0) * coslat) ** 2 + (lat - lat0) ** 2) ** 0.5 for l
 scale = 1.12 / max_radius
 
 
-MED = 0.70  # el medallón ocupa el 70% del encuadre; el resto es para las trazas
+MED = 0.52  # el medallón ocupa el 70% del encuadre; el resto es para las trazas
 
 
 def to_world(lon, lat):
@@ -334,9 +334,6 @@ for name, polys in rings.items():
     }
 
 # ---------------- Anillos ----------------
-R_OUT, R_IN = 0.862, 0.824
-
-
 def add_mesh(name, verts, faces, mat=None, smooth=False):
     me = bpy.data.meshes.new(name)
     me.from_pydata(verts, [], faces)
@@ -350,46 +347,6 @@ def add_mesh(name, verts, faces, mat=None, smooth=False):
         for poly in me.polygons:
             poly.use_smooth = True
     return ob
-
-
-def ring_band(name, r_in, r_out, z, segments=240, mat=None, arc=None):
-    verts, faces = [], []
-    a0, a1 = (0.0, 2 * math.pi) if arc is None else arc
-    n = max(3, int(segments * (a1 - a0) / (2 * math.pi)))
-    for i in range(n + 1):
-        a = a0 + (a1 - a0) * i / n
-        ca, sa = math.cos(a), math.sin(a)
-        verts.append((r_in * ca, r_in * sa, z))
-        verts.append((r_out * ca, r_out * sa, z))
-    for i in range(n):
-        a = i * 2
-        faces.append((a, a + 1, a + 3, a + 2))
-    return add_mesh(name, verts, faces, mat)
-
-
-def tick_ring(name, r0, r1, z, count=96, width=0.0035, mat=None):
-    verts, faces = [], []
-    for i in range(count):
-        a = 2 * math.pi * i / count
-        ca, sa = math.cos(a), math.sin(a)
-        nx, ny = -sa * width, ca * width
-        idx = len(verts)
-        verts += [
-            (r0 * ca - nx, r0 * sa - ny, z),
-            (r0 * ca + nx, r0 * sa + ny, z),
-            (r1 * ca + nx, r1 * sa + ny, z),
-            (r1 * ca - nx, r1 * sa - ny, z),
-        ]
-        faces.append((idx, idx + 1, idx + 2, idx + 3))
-    return add_mesh(name, verts, faces, mat)
-
-
-ring_band("Anillo", R_IN, R_OUT, 0.014, mat=gold_flat)
-ring_band("Anillo_linea", 0.872, 0.876, 0.010, segments=240, mat=gold_flat)
-tick_ring("Anillo_marcas", 0.800, 0.818, 0.012, count=96, width=0.0028, mat=gold_flat)
-for k in range(4):
-    start = math.pi / 2 * k + 0.09
-    ring_band("Arco_%d" % k, 0.834, 0.852, 0.020, segments=240, mat=gold_dark, arc=(start, start + math.pi / 2 - 0.18))
 
 
 # ---------------- Trazas de circuito (PCB) ----------------
@@ -444,14 +401,14 @@ def polar(r, off, ca, sa):
     return (r * ca - off * sa, r * sa + off * ca)
 
 
-def fan_out(angle, n=7, center=0.0, r0=0.906, r1=1.140, s0=0.027, s1=0.058, width=0.0055):
+def fan_out(angle, n=7, center=0.0, r0=0.840, r1=1.100, s0=0.030, s1=0.060, width=0.0055):
     ca, sa = math.cos(angle), math.sin(angle)
     for i in range(n):
         k = i - (n - 1) / 2.0
         off0 = center + k * s0
         off1 = center + k * s1
         d = off1 - off0
-        rj = 0.948
+        rj = 0.905
         pts = [
             polar(r0 - 0.008, off0, ca, sa),
             polar(rj, off0, ca, sa),
@@ -481,10 +438,10 @@ for k in range(4):
     a = math.pi / 2 * k
     ca, sa = math.cos(a), math.sin(a)
     for side in (-1, 1):
-        off = side * 0.238
-        trace([polar(0.900, off, ca, sa), polar(0.966, off, ca, sa), polar(1.150, off, ca, sa)], width=0.013)
-        x, y = polar(1.162, off, ca, sa)
-        pad(x, y, r=0.019)
+        off = side * 0.255
+        trace([polar(0.840, off, ca, sa), polar(0.905, off, ca, sa), polar(1.100, off, ca, sa)], width=0.012)
+        x, y = polar(1.112, off, ca, sa)
+        pad(x, y, r=0.018)
 
 # componentes junto a los buses de cada eje
 for k in range(4):
@@ -492,10 +449,10 @@ for k in range(4):
     ca, sa = math.cos(a), math.sin(a)
     for side in (-1, 1):
         off = side * 0.238
-        for step in (0.972, 1.030):
+        for step in (0.900, 0.960):
             x, y = polar(step, off + side * 0.030, ca, sa)
             smd(x, y, angle=a, w=0.040, h=0.020)
-        x, y = polar(1.090, off - side * 0.028, ca, sa)
+        x, y = polar(1.045, off - side * 0.028, ca, sa)
         via(x, y, r=0.011)
 
 
