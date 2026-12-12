@@ -26,7 +26,7 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 - `index.html`: contenido y estructura del sitio.
 - `styles.css`: base funcional (layout, componentes y visor PDF).
 - `infographic.css`: capa visual infográfica; se carga después de `styles.css`.
-- `goldframe.css`: sistema de paneles con doble filete dorado achaflanado, placas hexagonales de título con alas diagonales y portada con medallón.
+- `goldframe.css`: sistema de paneles con marco dorado de esquinas en inglete (SVG con `border-image`), placa hexagonal de título con alas diagonales y portada con medallón.
 - `app.js`: pestañas, acordeones, búsqueda, checklist persistente, copiado y visor PDF.
 - `assets/`: fondo de página y PDF.js.
 - `assets/map/`: mapa 3D del Eje Cafetero, franjas fotográficas de la portada y render en PNG/WebP.

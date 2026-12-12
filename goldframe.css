@@ -1670,6 +1670,8 @@ main > .section.gf-vision {
 main > .section {
   --gf-pad-top: clamp(3.2rem, 4.6vw, 4.2rem);
   padding-top: var(--gf-pad-top);
+  border: 0;
+  box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.45), 0 30px 80px rgba(0, 0, 0, 0.3);
 }
 
 main > .section::after {
@@ -1677,31 +1679,21 @@ main > .section::after {
   position: absolute;
   inset: 0;
   z-index: 3;
-  padding: 5px;
-  background: linear-gradient(180deg, #f6e8bd 0%, #c9a862 42%, #8a6a32 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  clip-path: polygon(34px 0, calc(100% - 34px) 0, 100% 34px, 100% calc(100% - 34px), calc(100% - 34px) 100%, 34px 100%, 0 calc(100% - 34px), 0 34px);
+  border: 50px solid transparent;
+  border-image-source: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScyMDAnIGhlaWdodD0nMjAwJyB2aWV3Qm94PScwIDAgMjAwIDIwMCc+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSdiJyB4MT0nMCcgeTE9JzAnIHgyPScwJyB5Mj0nMSc+PHN0b3Agb2Zmc2V0PScwJyBzdG9wLWNvbG9yPScjZDhiZDgwJy8+PHN0b3Agb2Zmc2V0PScwLjUnIHN0b3AtY29sb3I9JyNiMjhkNDcnLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyM4NzY1MmInLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBkPSdNMCAwIEgyMiBMMCAyMiBaJyBmaWxsPScjMGIwZjBhJy8+PHBhdGggZD0nTTIwMCAwIFYyMiBMMTc4IDAgWicgZmlsbD0nIzBiMGYwYScvPjxwYXRoIGQ9J00wIDIwMCBWMTc4IEwyMiAyMDAgWicgZmlsbD0nIzBiMGYwYScvPjxwYXRoIGQ9J00yMDAgMjAwIEgxNzggTDIwMCAxNzggWicgZmlsbD0nIzBiMGYwYScvPjxwb2x5Z29uIHBvaW50cz0nMjQsMyAxNzYsMyAxOTcsMjQgMTk3LDE3NiAxNzYsMTk3IDI0LDE5NyAzLDE3NiAzLDI0JyBmaWxsPSdub25lJyBzdHJva2U9J3VybCgjYiknIHN0cm9rZS13aWR0aD0nNicgc3Ryb2tlLWxpbmVqb2luPSdtaXRlcicvPjxwb2x5Z29uIHBvaW50cz0nMjQsOSAxNzYsOSAxOTEsMjQgMTkxLDE3NiAxNzYsMTkxIDI0LDE5MSA5LDE3NiA5LDI0JyBmaWxsPSdub25lJyBzdHJva2U9J3JnYmEoOTIsNjYsMjQsMC41NSknIHN0cm9rZS13aWR0aD0nMScgc3Ryb2tlLWxpbmVqb2luPSdtaXRlcicvPjxwb2x5Z29uIHBvaW50cz0nMjYsMTYgMTc0LDE2IDE4NCwyNiAxODQsMTc0IDE3NCwxODQgMjYsMTg0IDE2LDE3NCAxNiwyNicgZmlsbD0nbm9uZScgc3Ryb2tlPScjZTlkNWE1JyBzdHJva2Utd2lkdGg9JzEuMycgc3Ryb2tlLWxpbmVqb2luPSdtaXRlcicvPjwvc3ZnPg==");
+  border-image-slice: 50;
+  border-image-width: 50px;
+  border-image-repeat: stretch;
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+  clip-path: none;
+  padding: 0;
   pointer-events: none;
-  opacity: 1;
 }
 
 main > .section::before {
-  content: "";
-  position: absolute;
-  inset: 15px;
-  z-index: 2;
-  padding: 1px;
-  border: 0;
-  background: linear-gradient(180deg, rgba(240, 222, 170, 0.8), rgba(150, 118, 58, 0.65));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 24px, 100% calc(100% - 24px), calc(100% - 24px) 100%, 24px 100%, 0 calc(100% - 24px), 0 24px);
-  pointer-events: none;
+  display: none;
 }
 
 /* Placa: hexágono verde con filete dorado */
@@ -1821,13 +1813,8 @@ main > .section > .container {
   }
 
   main > .section::after {
-    padding: 3px;
-    clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 20px);
-  }
-
-  main > .section::before {
-    inset: 9px;
-    clip-path: polygon(15px 0, calc(100% - 15px) 0, 100% 15px, 100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0 calc(100% - 15px), 0 15px);
+    border-width: 34px;
+    border-image-width: 34px;
   }
 
   .section-kicker {
