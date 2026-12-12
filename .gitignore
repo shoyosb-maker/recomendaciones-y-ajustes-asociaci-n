@@ -13,3 +13,6 @@ _preview-*.png
 # Sistema operativo y editores.
 Thumbs.db
 .DS_Store
+
+# Caché de teselas DEM (se descargan con tools/build-dem.py).
+tools/.dem-cache/

@@ -4,21 +4,61 @@
 Uso:
   blender -b -P tools/mapa-3d.py
 
-Requiere .tmp-colombia.geo.json (GeoJSON de departamentos de Colombia) en la raíz
-del proyecto. Genera assets/map/mapa-eje-cafetero.png con fondo transparente.
+Requiere:
+  tools/colombia-departamentos.geojson   (límites departamentales)
+  tools/dem-eje-cafetero.png             (DEM normalizado, ver tools/build-dem.py)
+
+Genera assets/map/mapa-eje-cafetero.png con fondo transparente.
 """
 import bpy
 import json
 import math
 import os
-from mathutils.geometry import tessellate_polygon
+import time
+
+import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GEO = os.path.join(ROOT, "tools", "colombia-departamentos.geojson")
+DEM_PNG = os.path.join(ROOT, "tools", "dem-eje-cafetero.png")
 OUT = os.path.join(ROOT, "assets", "map")
 os.makedirs(OUT, exist_ok=True)
 
 TARGETS = ("CALDAS", "RISARALDA", "QUINDIO")
+ORTHO = 2.4
+DEM_MAX = 5500.0
+VERT = 0.000082          # unidades de mundo por metro de altura
+GRID = 760               # celdas por lado del terreno
+BORDER_LIFT = 0.010
+
+LON_MIN, LON_MAX = -76.3937, -74.6147
+LAT_MIN, LAT_MAX = 4.1033, 5.7951
+
+t0 = time.time()
+
+# ---------------- DEM ----------------
+dem_img = bpy.data.images.load(DEM_PNG)
+W, H = dem_img.size
+buf = np.empty(W * H * 4, dtype=np.float32)
+dem_img.pixels.foreach_get(buf)
+DEM = buf.reshape(H, W, 4)[:, :, 0]
+print("DEM %dx%d  min %.3f max %.3f" % (W, H, DEM.min(), DEM.max()))
+bpy.data.images.remove(dem_img)
+
+
+def sample_dem(u, v):
+    x = np.clip(u, 0.0, 1.0) * (W - 1)
+    y = (1.0 - np.clip(v, 0.0, 1.0)) * (H - 1)
+    x0 = np.floor(x).astype(np.int32)
+    y0 = np.floor(y).astype(np.int32)
+    x1 = np.minimum(x0 + 1, W - 1)
+    y1 = np.minimum(y0 + 1, H - 1)
+    fx = x - x0
+    fy = y - y0
+    top = DEM[y0, x0] * (1 - fx) + DEM[y0, x1] * fx
+    bot = DEM[y1, x0] * (1 - fx) + DEM[y1, x1] * fx
+    return top * (1 - fy) + bot * fy
+
 
 with open(GEO, encoding="utf-8") as fh:
     data = json.load(fh)
@@ -32,21 +72,14 @@ for feat in data["features"]:
 
 print("Departamentos:", [f[0] for f in features])
 
-rings = {}
-
 
 def collect(geom):
-    out = []
     if geom["type"] == "Polygon":
-        out.append(geom["coordinates"][0])
-    elif geom["type"] == "MultiPolygon":
-        for poly in geom["coordinates"]:
-            out.append(poly[0])
-    return out
+        return [geom["coordinates"][0]]
+    return [poly[0] for poly in geom["coordinates"]]
 
 
-for name, geom in features:
-    rings[name] = collect(geom)
+rings = {name: collect(geom) for name, geom in features}
 
 allpts = [p for rs in rings.values() for r in rs for p in r]
 lons = [p[0] for p in allpts]
@@ -55,14 +88,24 @@ lon0 = (min(lons) + max(lons)) / 2
 lat0 = (min(lats) + max(lats)) / 2
 coslat = math.cos(math.radians(lat0))
 
-pts_xy = [((lon - lon0) * coslat, lat - lat0) for lon, lat in allpts]
-max_radius = max((p[0] ** 2 + p[1] ** 2) ** 0.5 for p in pts_xy)
-ORTHO = 2.4
+max_radius = max((((lon - lon0) * coslat) ** 2 + (lat - lat0) ** 2) ** 0.5 for lon, lat in allpts)
 scale = 1.12 / max_radius
 
 
 def to_world(lon, lat):
     return ((lon - lon0) * coslat * scale, (lat - lat0) * scale)
+
+
+def uv_of(lon, lat):
+    return (
+        (lon - LON_MIN) / (LON_MAX - LON_MIN),
+        (lat - LAT_MIN) / (LAT_MAX - LAT_MIN),
+    )
+
+
+def elevation(lon, lat):
+    u, v = uv_of(lon, lat)
+    return float(sample_dem(np.array([u]), np.array([v]))[0]) * DEM_MAX
 
 
 def poly_area(poly):
@@ -103,97 +146,189 @@ def material(name, color, metallic=0.0, roughness=0.8):
     return mat
 
 
-gold = material("Oro", (0.83, 0.60, 0.17), metallic=1.0, roughness=0.28)
-base_mat = material("Base", (0.004, 0.007, 0.005), metallic=0.0, roughness=0.95)
+gold = material("Oro", (0.88, 0.66, 0.23), metallic=1.0, roughness=0.24)
 
+# ---------------- Terreno: elevación + pendiente + ruido ----------------
 terrain = bpy.data.materials.new("Terreno")
 terrain.use_nodes = True
 nt = terrain.node_tree
-bsdf = nt.nodes.get("Principled BSDF")
-bsdf.inputs["Roughness"].default_value = 0.72
+nodes, links = nt.nodes, nt.links
+bsdf = nodes.get("Principled BSDF")
+bsdf.inputs["Roughness"].default_value = 0.8
 bsdf.inputs["Metallic"].default_value = 0.0
 
-geo_node = nt.nodes.new("ShaderNodeNewGeometry")
-sep = nt.nodes.new("ShaderNodeSeparateXYZ")
-ramp = nt.nodes.new("ShaderNodeValToRGB")
-mapr = nt.nodes.new("ShaderNodeMapRange")
-mapr.inputs["From Min"].default_value = 0.0
-mapr.inputs["From Max"].default_value = 0.34
-ramp.color_ramp.elements[0].position = 0.0
-ramp.color_ramp.elements[0].color = (0.008, 0.018, 0.008, 1)
-ramp.color_ramp.elements[1].position = 0.45
-ramp.color_ramp.elements[1].color = (0.05, 0.12, 0.03, 1)
-el = ramp.color_ramp.elements.new(0.78)
-el.color = (0.14, 0.25, 0.06, 1)
-el2 = ramp.color_ramp.elements.new(1.0)
-el2.color = (0.32, 0.36, 0.13, 1)
-nt.links.new(geo_node.outputs["Position"], sep.inputs["Vector"])
-nt.links.new(sep.outputs["Z"], mapr.inputs["Value"])
-nt.links.new(mapr.outputs["Result"], ramp.inputs["Fac"])
-nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+geom = nodes.new("ShaderNodeNewGeometry")
+sep_z = nodes.new("ShaderNodeSeparateXYZ")
+links.new(geom.outputs["Position"], sep_z.inputs["Vector"])
 
-objects = []
-for name, polys in rings.items():
-    verts = []
-    faces = []
+elev_map = nodes.new("ShaderNodeMapRange")
+elev_map.inputs["From Min"].default_value = 0.0
+elev_map.inputs["From Max"].default_value = DEM_MAX * VERT
+links.new(sep_z.outputs["Z"], elev_map.inputs["Value"])
+
+ramp = nodes.new("ShaderNodeValToRGB")
+cr = ramp.color_ramp
+cr.interpolation = "EASE"
+
+cr.elements[0].position = 0.0
+cr.elements[0].color = (0.008, 0.026, 0.014, 1.0)
+cr.elements[1].position = 0.16
+cr.elements[1].color = (0.030, 0.115, 0.048, 1.0)
+
+
+def stop(pos, color):
+    el = cr.elements.new(pos)
+    el.color = (*color, 1.0)
+
+
+stop(0.30, (0.070, 0.215, 0.085))   # cafetal
+stop(0.44, (0.095, 0.255, 0.100))   # ladera media
+stop(0.56, (0.125, 0.285, 0.115))   # bosque alto
+stop(0.68, (0.195, 0.275, 0.130))   # páramo
+stop(0.78, (0.300, 0.270, 0.175))   # roca
+stop(0.87, (0.460, 0.440, 0.380))   # roca clara
+stop(0.92, (0.780, 0.785, 0.770))   # nieve
+links.new(elev_map.outputs["Result"], ramp.inputs["Fac"])
+
+sep_n = nodes.new("ShaderNodeSeparateXYZ")
+links.new(geom.outputs["Normal"], sep_n.inputs["Vector"])
+slope = nodes.new("ShaderNodeMapRange")
+slope.inputs["From Min"].default_value = 0.80
+slope.inputs["From Max"].default_value = 0.38
+slope.inputs["To Min"].default_value = 0.0
+slope.inputs["To Max"].default_value = 1.0
+slope.clamp = True
+links.new(sep_n.outputs["Z"], slope.inputs["Value"])
+
+rock_col = nodes.new("ShaderNodeRGB")
+rock_col.outputs[0].default_value = (0.088, 0.085, 0.062, 1.0)
+mix_slope = nodes.new("ShaderNodeMixRGB")
+mix_slope.blend_type = "MIX"
+links.new(slope.outputs["Result"], mix_slope.inputs["Fac"])
+links.new(ramp.outputs["Color"], mix_slope.inputs["Color1"])
+links.new(rock_col.outputs[0], mix_slope.inputs["Color2"])
+
+coord = nodes.new("ShaderNodeTexCoord")
+n1 = nodes.new("ShaderNodeTexNoise")
+n1.inputs["Scale"].default_value = 16.0
+n1.inputs["Detail"].default_value = 6.0
+n1.inputs["Roughness"].default_value = 0.55
+links.new(coord.outputs["Object"], n1.inputs["Vector"])
+
+n1_map = nodes.new("ShaderNodeMapRange")
+n1_map.inputs["From Min"].default_value = 0.25
+n1_map.inputs["From Max"].default_value = 0.75
+n1_map.inputs["To Min"].default_value = 0.88
+n1_map.inputs["To Max"].default_value = 1.14
+links.new(n1.outputs["Fac"], n1_map.inputs["Value"])
+
+mix_noise = nodes.new("ShaderNodeMixRGB")
+mix_noise.blend_type = "MULTIPLY"
+mix_noise.inputs["Fac"].default_value = 0.5
+links.new(mix_slope.outputs["Color"], mix_noise.inputs["Color1"])
+links.new(n1_map.outputs["Result"], mix_noise.inputs["Color2"])
+links.new(mix_noise.outputs["Color"], bsdf.inputs["Base Color"])
+
+n2 = nodes.new("ShaderNodeTexNoise")
+n2.inputs["Scale"].default_value = 65.0
+n2.inputs["Detail"].default_value = 5.0
+links.new(coord.outputs["Object"], n2.inputs["Vector"])
+bump = nodes.new("ShaderNodeBump")
+bump.inputs["Strength"].default_value = 0.22
+bump.inputs["Distance"].default_value = 0.01
+links.new(n2.outputs["Fac"], bump.inputs["Height"])
+links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+
+# ---------------- Malla del terreno con máscara ----------------
+HALF = 1.19
+n = GRID + 1
+xs = np.linspace(-HALF, HALF, n)
+ys = np.linspace(-HALF, HALF, n)
+X, Y = np.meshgrid(xs, ys)
+
+lon_grid = lon0 + X / (coslat * scale)
+lat_grid = lat0 + Y / scale
+u_grid = (lon_grid - LON_MIN) / (LON_MAX - LON_MIN)
+v_grid = (lat_grid - LAT_MIN) / (LAT_MAX - LAT_MIN)
+Z = sample_dem(u_grid, v_grid) * DEM_MAX * VERT
+
+# micro-variación para romper la suavidad bilineal
+jit = (np.sin(X * 127.1 + Y * 311.7) * 43758.5453) % 1.0
+Z = Z + (jit - 0.5) * 0.0016
+
+print("máscara...")
+mask = np.zeros(X.shape, dtype=bool)
+for polys in rings.values():
     for ring in polys:
-        start = len(verts)
-        ring_xy = [to_world(lon, lat) for lon, lat in ring]
-        if ring_xy[0] == ring_xy[-1]:
-            ring_xy = ring_xy[:-1]
-        verts.extend([(x, y, 0.0) for x, y in ring_xy])
-        poly3 = [(x, y, 0.0) for x, y in ring_xy]
-        for tri in tessellate_polygon([poly3]):
-            faces.append(tuple(start + i for i in tri))
+        pts = np.array([to_world(lon, lat) for lon, lat in ring], dtype=np.float64)
+        x1, y1 = pts[:-1, 0], pts[:-1, 1]
+        x2, y2 = pts[1:, 0], pts[1:, 1]
+        for a, b, c, d in zip(x1, y1, x2, y2):
+            if b == d:
+                continue
+            cond = (b > Y) != (d > Y)
+            if not cond.any():
+                continue
+            xint = (c - a) * (Y - b) / (d - b) + a
+            mask ^= cond & (X < xint)
 
-    mesh = bpy.data.meshes.new("Malla_" + name)
-    mesh.from_pydata(verts, [], faces)
-    mesh.update()
-    obj = bpy.data.objects.new("Depto_" + name, mesh)
-    scene.collection.objects.link(obj)
-    obj.data.materials.append(terrain)
-    objects.append(obj)
+print("  dentro: %d de %d" % (mask.sum(), mask.size))
 
+cell = mask[:-1, :-1] & mask[1:, :-1] & mask[:-1, 1:] & mask[1:, 1:]
+cells = np.argwhere(cell)
+print("  celdas: %d" % len(cells))
+
+quad_v = np.stack([
+    cells[:, 0] * n + cells[:, 1],
+    cells[:, 0] * n + cells[:, 1] + 1,
+    (cells[:, 0] + 1) * n + cells[:, 1] + 1,
+    (cells[:, 0] + 1) * n + cells[:, 1],
+], axis=1)
+
+used = np.unique(quad_v)
+remap = np.full(n * n, -1, dtype=np.int64)
+remap[used] = np.arange(len(used))
+
+verts = np.stack([X.ravel()[used], Y.ravel()[used], Z.ravel()[used]], axis=1)
+faces = remap[quad_v]
+
+mesh = bpy.data.meshes.new("Terreno")
+mesh.from_pydata(verts.tolist(), [], faces.tolist())
+mesh.validate()
+mesh.update()
+for poly in mesh.polygons:
+    poly.use_smooth = True
+
+obj = bpy.data.objects.new("Terreno", mesh)
+scene.collection.objects.link(obj)
+obj.data.materials.append(terrain)
+print("  malla: %d verts %d caras (%.1fs)" % (len(mesh.vertices), len(mesh.polygons), time.time() - t0))
+
+# ---------------- Bordes dorados sobre el relieve ----------------
+labels = {}
+for name, polys in rings.items():
     curve = bpy.data.curves.new("Borde_" + name, "CURVE")
     curve.dimensions = "3D"
-    curve.bevel_depth = 0.0095
+    curve.bevel_depth = 0.0085
     curve.bevel_resolution = 3
     for ring in polys:
-        ring_xy = [to_world(lon, lat) for lon, lat in ring]
         spl = curve.splines.new("POLY")
-        spl.points.add(len(ring_xy) - 1)
-        for i, (x, y) in enumerate(ring_xy):
-            spl.points[i].co = (x, y, 0.17, 1.0)
+        spl.points.add(len(ring) - 1)
+        for i, (lon, lat) in enumerate(ring):
+            x, y = to_world(lon, lat)
+            spl.points[i].co = (x, y, elevation(lon, lat) * VERT + BORDER_LIFT, 1.0)
     cobj = bpy.data.objects.new("Borde_" + name, curve)
     scene.collection.objects.link(cobj)
     cobj.data.materials.append(gold)
 
-    remesh = obj.modifiers.new("Remesh", "REMESH")
-    remesh.mode = "VOXEL"
-    remesh.voxel_size = 0.012
-    remesh.use_smooth_shade = True
+    main = max(polys, key=poly_area)
+    cx, cy = centroid([to_world(lon, lat) for lon, lat in main])
+    labels[name] = {
+        "x": round((cx / ORTHO + 0.5) * 100, 2),
+        "y": round((0.5 - cy / ORTHO) * 100, 2),
+    }
 
-    tex = bpy.data.textures.new("Ruido_" + name, type="CLOUDS")
-    tex.noise_scale = 0.55
-    tex.noise_depth = 2
-    disp = obj.modifiers.new("Displace", "DISPLACE")
-    disp.texture = tex
-    disp.texture_coords = "GLOBAL"
-    disp.strength = 0.45
-    disp.direction = "Z"
-    disp.mid_level = 0.35
-
-    tex2 = bpy.data.textures.new("Ridges_" + name, type="VORONOI")
-    tex2.noise_scale = 0.14
-    
-    disp2 = obj.modifiers.new("Displace2", "DISPLACE")
-    disp2.texture = tex2
-    disp2.texture_coords = "GLOBAL"
-    disp2.strength = 0.16
-    disp2.direction = "Z"
-
-# El disco base se dibuja en CSS para integrarlo con el panel.
-
+# ---------------- Anillos ----------------
 bpy.ops.mesh.primitive_torus_add(major_radius=1.155, minor_radius=0.011, major_segments=200, minor_segments=12, location=(0, 0, 0.0))
 rim = bpy.context.active_object
 rim.data.materials.append(gold)
@@ -202,6 +337,7 @@ bpy.ops.mesh.primitive_torus_add(major_radius=1.09, minor_radius=0.0045, major_s
 rim2 = bpy.context.active_object
 rim2.data.materials.append(gold)
 
+# ---------------- Cámara y luces ----------------
 cam_data = bpy.data.cameras.new("Cam")
 cam_data.type = "ORTHO"
 cam_data.ortho_scale = ORTHO
@@ -212,25 +348,28 @@ scene.collection.objects.link(cam)
 scene.camera = cam
 
 sun_data = bpy.data.lights.new("Sol", "SUN")
-sun_data.energy = 4.0
-sun_data.angle = math.radians(8)
+sun_data.energy = 5.8
+sun_data.angle = math.radians(4)
+sun_data.color = (1.0, 0.96, 0.88)
 sun = bpy.data.objects.new("Sol", sun_data)
-sun.rotation_euler = (math.radians(22), math.radians(4), math.radians(28))
+sun.rotation_euler = (math.radians(48), math.radians(-6), math.radians(40))
 scene.collection.objects.link(sun)
+sun.data.use_shadow = False
 
 area_data = bpy.data.lights.new("Relleno", "AREA")
-area_data.energy = 220
-area_data.size = 4
+area_data.energy = 90
+area_data.size = 5.0
+area_data.color = (0.70, 0.85, 0.78)
 area = bpy.data.objects.new("Relleno", area_data)
-area.location = (0, -2.5, 3)
-area.rotation_euler = (math.radians(45), 0, 0)
+area.location = (1.8, 1.8, 2.4)
+area.rotation_euler = (math.radians(35), 0, math.radians(140))
 scene.collection.objects.link(area)
 
 world = bpy.data.worlds.new("Mundo")
 world.use_nodes = True
 bg = world.node_tree.nodes.get("Background")
-bg.inputs[0].default_value = (0.02, 0.03, 0.02, 1)
-bg.inputs[1].default_value = 0.16
+bg.inputs[0].default_value = (0.015, 0.025, 0.018, 1)
+bg.inputs[1].default_value = 0.44
 scene.world = world
 
 for engine in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE", "CYCLES"):
@@ -242,10 +381,12 @@ for engine in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE", "CYCLES"):
 print("Engine:", scene.render.engine)
 scene.view_settings.view_transform = "Standard"
 scene.view_settings.look = "None"
-try:
-    scene.eevee.use_gtao = True
-except AttributeError:
-    pass
+
+for attr, value in (("use_gtao", True), ("use_raytracing", True), ("use_shadows", True), ("taa_render_samples", 64)):
+    try:
+        setattr(scene.eevee, attr, value)
+    except (AttributeError, TypeError):
+        pass
 
 scene.render.resolution_x = 2200
 scene.render.resolution_y = 2200
@@ -254,23 +395,9 @@ scene.render.film_transparent = True
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGBA"
 scene.render.filepath = os.path.join(OUT, "mapa-eje-cafetero.png")
-if scene.render.engine == "CYCLES":
-    scene.cycles.samples = 48
-else:
-    try:
-        scene.eevee.taa_render_samples = 64
-    except AttributeError:
-        pass
 
+print("render...")
 bpy.ops.render.render(write_still=True)
 
-labels = {}
-for name, polys in rings.items():
-    main = max(polys, key=poly_area)
-    cx, cy = centroid([to_world(lon, lat) for lon, lat in main])
-    labels[name] = {
-        "x": round((cx / ORTHO + 0.5) * 100, 2),
-        "y": round((0.5 - cy / ORTHO) * 100, 2),
-    }
 print("LABELS", json.dumps(labels, ensure_ascii=False))
-print("DONE")
+print("DONE en %.1fs" % (time.time() - t0))

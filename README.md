@@ -17,7 +17,7 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 - Manual de marca Tecnología Eje Cafetero con símbolo, colorimetría, tipografía, componentes UI, aplicaciones, voz y descargas.
 - Ejemplos de merchandising sobre productos: polo, pocillo, lapicero, termo, toalla, gorra y carné, con fichas de producción.
 - Capa infográfica: portada editorial, secciones numeradas, mapa del documento, línea de tiempo, placas de imagen y cifras clave.
-- Paneles con marco dorado achaflanado, placa hexagonal de título, portada con medallón y mapa 3D del Eje Cafetero generado en Blender.
+- Paneles con marco dorado achaflanado, placa hexagonal de título, portada con medallón y mapa 3D del Eje Cafetero con relieve real (DEM) generado en Blender.
 - Riesgos, reglas de oro y requisitos por objetivo.
 - Plantillas, anexos y preguntas frecuentes.
 
@@ -30,7 +30,9 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 - `app.js`: pestañas, acordeones, búsqueda, checklist persistente, copiado y visor PDF.
 - `assets/`: fondo de página y PDF.js.
 - `assets/map/`: mapa 3D del Eje Cafetero, franjas fotográficas de la portada y render en PNG/WebP.
-- `tools/mapa-3d.py`: script de Blender 5.3 que genera el mapa a partir del GeoJSON de departamentos.
+- `tools/build-dem.py`: descarga el modelo digital de elevación y genera `tools/dem-eje-cafetero.png`.
+- `tools/dem-eje-cafetero.png`: DEM normalizado del Eje Cafetero (2.400 × 2.400) usado como altura del terreno.
+- `tools/mapa-3d.py`: script de Blender 5.3 que construye el terreno 3D, el material y los bordes dorados.
 - `tools/colombia-departamentos.geojson`: geometría pública de los departamentos usada para el mapa.
 - `assets/pdf/`: acta, estatutos, reglamento y documento completo en PDF.
 - `brand.html`, `brand.css`, `brand.js`: manual de marca de Tecnología Eje Cafetero.
@@ -47,13 +49,23 @@ Para consultar la identidad de marca, use el botón **Marca** del encabezado, el
 
 ## Mapa 3D
 
-El mapa de la portada se genera con **Blender 5.3** a partir de la geometría de Caldas, Risaralda y Quindío:
+El mapa de la visión general es un terreno real de Caldas, Risaralda y Quindío: la geometría departamental define el contorno y un **modelo digital de elevación** define el relieve (nevados incluidos). Se genera con **Blender 5.3**.
+
+1. Descargar el DEM y construir la rejilla de alturas (necesita conexión; usa teselas públicas Terrarium de AWS Open Data y las cachea en `tools/.dem-cache/`):
+
+```bash
+python tools/build-dem.py
+```
+
+2. Renderizar el mapa:
 
 ```bash
 blender -b -P tools/mapa-3d.py
 ```
 
-El script crea el terreno con relieve procedural y el borde dorado, y guarda `assets/map/mapa-eje-cafetero.png` con fondo transparente. La base circular y el anillo segmentado se dibujan con CSS en la página. La versión que usa la página es `assets/map/mapa-eje-cafetero.webp`. Si se cambia el encuadre, conviene actualizar los porcentajes de las etiquetas de los departamentos en `index.html`.
+El script arma una malla regular de 760 × 760 celdas recortada con el polígono de los tres departamentos, le aplica la altura del DEM, y crea los bordes dorados siguiendo el relieve. El material del terreno combina altura (valle, cafetal, bosque, páramo, roca, nieve), pendiente y ruido, con micro relieve en el bump. Guarda `assets/map/mapa-eje-cafetero.png` con fondo transparente; la versión que usa la página es `assets/map/mapa-eje-cafetero.webp` (exportar con el mismo encuadre). Los anillos se dibujan en Blender y el anillo segmentado con CSS.
+
+Si se cambia el encuadre, hay que actualizar los porcentajes de las etiquetas de los departamentos y los puntos de las líneas guía en `index.html`; el render imprime los valores (`LABELS`) al terminar.
 
 ## Identidad visual
 
