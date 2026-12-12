@@ -29,7 +29,7 @@ Sitio web de trabajo para la estructuración jurídica, el acta de constitución
 - `goldframe.css`: sistema de paneles con marco dorado de esquinas en inglete (SVG con `border-image`), placa hexagonal de título con alas diagonales y portada con medallón.
 - `app.js`: pestañas, acordeones, búsqueda, checklist persistente, copiado y visor PDF.
 - `assets/`: fondo de página y PDF.js.
-- `assets/map/`: mapa 3D del Eje Cafetero, franjas fotográficas de la portada y render en PNG/WebP.
+- `assets/map/`: mapa 3D del Eje Cafetero, campo de trazas del panel, franjas fotográficas de la portada y renders en PNG/WebP.
 - `tools/build-dem.py`: descarga el modelo digital de elevación y genera `tools/dem-eje-cafetero.png`.
 - `tools/dem-eje-cafetero.png`: DEM normalizado del Eje Cafetero (2.400 × 2.400) usado como altura del terreno.
 - `tools/mapa-3d.py`: script de Blender 5.3 que construye el terreno 3D, el material y los bordes dorados.
@@ -63,7 +63,7 @@ python tools/build-dem.py
 blender -b -P tools/mapa-3d.py
 ```
 
-El script arma una malla regular de 760 × 760 celdas recortada con el polígono de los tres departamentos, le aplica la altura del DEM, y crea los bordes dorados siguiendo el relieve. El material del terreno combina altura (valle, cafetal, bosque, páramo, roca, nieve), pendiente y ruido, con micro relieve en el bump. Alrededor del medallón dibuja el anillo con marcas y arcos, y un **fan-out de circuito impreso**: filas de pads pegadas al aro, pistas finas a 45°, vías, buses de potencia y componentes SMD, todo en oro. El medallón ocupa el 70 % del encuadre (`MED` en el script) para dejar sitio a las trazas. Guarda `assets/map/mapa-eje-cafetero.png` con fondo transparente; la versión que usa la página es `assets/map/mapa-eje-cafetero.webp` (exportar con el mismo encuadre).
+El script arma una malla regular de 760 × 760 celdas recortada con el polígono de los tres departamentos, le aplica la altura del DEM, y crea los bordes dorados siguiendo el relieve. El material del terreno combina altura (valle, cafetal, bosque, páramo, roca, nieve), pendiente y ruido, con micro relieve en el bump. Alrededor del medallón dibuja el anillo con marcas y arcos, y un **fan-out de circuito impreso**: filas de pads pegadas al aro, pistas finas a 45°, vías, buses de potencia y componentes SMD, todo en oro. El script hace **dos renders**: `mapa-eje-cafetero.png` (medallón, encuadre 2.4) y `trazas-panel.png` (campo de trazas, encuadre 4.8) que la página coloca detrás del medallón para que el circuito cubra todo el panel. El medallón ocupa el 70 % del encuadre (`MED` en el script) para dejar sitio a las trazas. Guarda `assets/map/mapa-eje-cafetero.png` con fondo transparente; la versión que usa la página es `assets/map/mapa-eje-cafetero.webp` (exportar con el mismo encuadre).
 
 Si se cambia el encuadre, hay que actualizar los porcentajes de las etiquetas de los departamentos y los puntos de las líneas guía en `index.html`; el render imprime los valores (`LABELS`) al terminar.
 

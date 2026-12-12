@@ -499,6 +499,58 @@ for k in range(4):
         via(x, y, r=0.011)
 
 
+# ---------------- Campo de trazas para todo el panel ----------------
+near_count = len(scene.objects)
+
+FIELD_X = 2.4   # medio ancho del campo en unidades de mundo
+FIELD_Y = 1.68  # medio alto
+
+
+def field_banda(sign, vertical=True):
+    for i in range(-5, 6):
+        u = i * 0.30 if vertical else i * 0.28
+        jog = 0.055 if i % 2 == 0 else -0.055
+        if vertical:
+            x = u
+            y0, y1 = 1.16 * sign, 1.62 * sign
+            pts = [(x, y0), (x, y0 + 0.10 * sign), (x + jog, y0 + (0.10 + abs(jog)) * sign), (x + jog, y1)]
+        else:
+            y = u
+            x0, x1 = 1.16 * sign, 2.30 * sign
+            pts = [(x0, y), (x0 + 0.10 * sign, y), (x0 + (0.10 + abs(jog)) * sign, y + jog), (x1, y + jog)]
+        trace(pts, width=0.005)
+        pad(pts[-1][0], pts[-1][1], r=0.0105)
+        via(pts[0][0], pts[0][1], r=0.0095)
+
+
+field_banda(1)
+field_banda(-1)
+field_banda(1, vertical=False)
+field_banda(-1, vertical=False)
+
+# diagonales y racimos de pads en las esquinas
+for sx in (-1, 1):
+    for sy in (-1, 1):
+        a = (1.20 * sx, 1.22 * sy)
+        b = (1.70 * sx, 1.56 * sy)
+        trace([a, (b[0] - 0.18 * sx, b[1]), b], width=0.006)
+        pad(b[0], b[1], r=0.012)
+        for k in range(3):
+            cx = sx * (1.92 + 0.070 * k)
+            cy = sy * (0.98 + 0.070 * k)
+            pad(cx, cy, r=0.0075)
+        via(sx * 1.55, sy * 1.50, r=0.010)
+        smd(sx * 1.98, sy * 0.60, angle=0.0 if sx > 0 else math.pi, w=0.050, h=0.022)
+
+# buses de borde
+for sign in (-1, 1):
+    trace([(sign * 1.30, 1.60), (sign * 2.30, 1.60)], width=0.012)
+    trace([(sign * 1.30, -1.60), (sign * 2.30, -1.60)], width=0.012)
+    trace([(2.34, sign * 1.16), (2.34, sign * 1.56)], width=0.012)
+    trace([(-2.34, sign * 1.16), (-2.34, sign * 1.56)], width=0.012)
+
+far_objects = [ob for ob in scene.objects][near_count:]
+
 # ---------------- Cámara y luces ----------------
 cam_data = bpy.data.cameras.new("Cam")
 cam_data.type = "ORTHO"
@@ -550,15 +602,27 @@ for attr, value in (("use_gtao", True), ("use_raytracing", True), ("use_shadows"
     except (AttributeError, TypeError):
         pass
 
-scene.render.resolution_x = 2200
-scene.render.resolution_y = 2200
 scene.render.resolution_percentage = 100
 scene.render.film_transparent = True
 scene.render.image_settings.file_format = "PNG"
 scene.render.image_settings.color_mode = "RGBA"
-scene.render.filepath = os.path.join(OUT, "mapa-eje-cafetero.png")
 
-print("render...")
+scene.render.resolution_x = 2200
+scene.render.resolution_y = 2200
+scene.render.filepath = os.path.join(OUT, "mapa-eje-cafetero.png")
+print("render medallón...")
+bpy.ops.render.render(write_still=True)
+
+# segundo encuadre: campo de trazas que cubre todo el panel
+for ob in scene.objects:
+    if ob not in far_objects and ob.type not in {"LIGHT", "CAMERA"}:
+        ob.hide_render = True
+
+cam_data.ortho_scale = 4.8
+scene.render.resolution_x = 2400
+scene.render.resolution_y = 1680
+scene.render.filepath = os.path.join(OUT, "trazas-panel.png")
+print("render campo de trazas...")
 bpy.ops.render.render(write_still=True)
 
 print("LABELS", json.dumps(labels, ensure_ascii=False))

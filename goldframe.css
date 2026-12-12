@@ -1428,6 +1428,37 @@ main > .section.gf-vision {
   padding-top: clamp(4.6rem, 6.4vw, 5.8rem);
 }
 
+/* Campo de trazas que cubre todo el panel, detrás del medallón */
+.gf-map__stage .gf-map__field {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 200%;
+  height: 140%;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.92;
+  -webkit-mask-image: radial-gradient(closest-side, #000 74%, transparent 98%);
+  mask-image: radial-gradient(closest-side, #000 74%, transparent 98%);
+}
+
+.gf-vision__lead,
+.gf-metric,
+.gf-status,
+.gf-map figcaption,
+main > .section.gf-vision .section-head {
+  position: relative;
+  z-index: 5;
+}
+
+@media (max-width: 1200px) {
+  .gf-map__stage .gf-map__field {
+    display: none;
+  }
+}
+
 .gf-ribbon {
   width: min(92%, 900px);
 }
