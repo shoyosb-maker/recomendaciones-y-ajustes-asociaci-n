@@ -393,7 +393,10 @@ for k in range(4):
 
 
 # ---------------- Trazas de circuito (PCB) ----------------
-def trace(points, width=0.0125, z=0.009):
+smd_mat = material("SMD", (0.030, 0.034, 0.028), metallic=0.25, roughness=0.45)
+
+
+def trace(points, width=0.0055, z=0.009):
     curve = bpy.data.curves.new("Traza", "CURVE")
     curve.dimensions = "3D"
     curve.bevel_depth = width / 2.0
@@ -408,67 +411,93 @@ def trace(points, width=0.0125, z=0.009):
     return ob
 
 
-def pad(x, y, r=0.019, z=0.009):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=r, depth=0.006, location=(x, y, z))
+def pad(x, y, r=0.0135, z=0.009, mat=None):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=r, depth=0.005, location=(x, y, z))
     ob = bpy.context.active_object
-    ob.data.materials.append(gold)
+    ob.data.materials.append(mat or gold_flat)
     return ob
 
 
-def square_pad(x, y, s=0.014, z=0.009):
-    verts = [(x - s, y - s, z), (x + s, y - s, z), (x + s, y + s, z), (x - s, y + s, z),
-             (x - s, y - s, z + 0.005), (x + s, y - s, z + 0.005), (x + s, y + s, z + 0.005), (x - s, y + s, z + 0.005)]
-    faces = [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]
-    return add_mesh("Pad", verts, faces, gold_flat)
-
-
-def via(x, y, r=0.0165, z=0.009):
-    bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=0.0034, major_segments=28, minor_segments=8, location=(x, y, z))
+def via(x, y, r=0.0125, z=0.009):
+    bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=0.0032, major_segments=28, minor_segments=8, location=(x, y, z))
     ob = bpy.context.active_object
-    ob.data.materials.append(gold)
+    ob.data.materials.append(gold_flat)
     return ob
+
+
+def smd(x, y, angle=0.0, w=0.054, h=0.024, z=0.007):
+    ca, sa = math.cos(angle), math.sin(angle)
+
+    def quad(cx, cy, hw, hh, dz, mat):
+        pts = []
+        for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            px, py = cx + sx * hw, cy + sy * hh
+            pts.append((x + px * ca - py * sa, y + px * sa + py * ca, z + dz))
+        add_mesh("SMD", pts, [(0, 1, 2, 3)], mat)
+
+    quad(0, 0, w * 0.5, h * 0.5, 0.0, smd_mat)
+    for sign in (-1, 1):
+        quad(sign * (w * 0.5 - h * 0.30), 0, h * 0.30, h * 0.5 + 0.002, 0.002, gold_flat)
 
 
 def polar(r, off, ca, sa):
     return (r * ca - off * sa, r * sa + off * ca)
 
 
-def bus(angle, cluster=0.0, offsets=(-0.084, -0.042, 0.0, 0.042, 0.084), end=1.148, stubs=False):
+def fan_out(angle, n=7, center=0.0, r0=0.906, r1=1.140, s0=0.027, s1=0.058, width=0.0055):
     ca, sa = math.cos(angle), math.sin(angle)
-    for i, off in enumerate(offsets):
-        d = (len(offsets) // 2 - i) * 0.013
-        r0 = 0.884
+    for i in range(n):
+        k = i - (n - 1) / 2.0
+        off0 = center + k * s0
+        off1 = center + k * s1
+        d = off1 - off0
+        rj = 0.948
         pts = [
-            polar(r0, cluster + off, ca, sa),
-            polar(r0 + 0.042, cluster + off, ca, sa),
-            polar(r0 + 0.042 + abs(d), cluster + off + d, ca, sa),
-            polar(end, cluster + off + d, ca, sa),
+            polar(r0 - 0.008, off0, ca, sa),
+            polar(rj, off0, ca, sa),
+            polar(rj + abs(d), off1, ca, sa),
+            polar(r1, off1, ca, sa),
         ]
-        trace(pts)
-        sx, sy = polar(r0 - 0.006, cluster + off, ca, sa)
-        square_pad(sx, sy, s=0.009)
-        x, y = polar(end + 0.012, cluster + off + d, ca, sa)
-        if i % 2 == 0:
-            via(x, y)
-        elif i == 1:
-            pad(x, y)
+        trace(pts, width=width)
+        px, py = polar(r0 - 0.012, off0, ca, sa)
+        pad(px, py, r=0.0085)
+        x, y = polar(r1 + 0.016, off1, ca, sa)
+        if i % 4 == 3:
+            smd(x, y, angle=angle + math.pi / 2)
+        elif i % 2 == 0:
+            via(x, y, r=0.0125)
         else:
-            square_pad(x, y, s=0.015)
-        if stubs and i % 2 == 1:
-            x2, y2 = polar(r0 + 0.05, cluster + off - 0.03, ca, sa)
-            trace([polar(r0 + 0.02, cluster + off, ca, sa), (x2, y2)])
-            via(x2, y2, r=0.0095)
+            pad(x, y, r=0.0140)
 
 
-bus(math.pi / 2)                      # norte
-bus(0.0, stubs=True)                  # oriente
-bus(math.pi, stubs=True)              # occidente
-bus(math.pi * 1.5, cluster=-0.185, offsets=(-0.052, 0.0, 0.052))   # sur izquierda
-bus(math.pi * 1.5, cluster=0.185, offsets=(-0.052, 0.0, 0.052))    # sur derecha
+fan_out(math.pi / 2)                                   # norte
+fan_out(0.0)                                           # oriente
+fan_out(math.pi)                                       # occidente
+fan_out(math.pi * 1.5, n=3, center=-0.190)             # sur izquierda
+fan_out(math.pi * 1.5, n=3, center=0.190)              # sur derecha
 
-# vías sueltas de detalle
-for (vx, vy) in ((0.63, 0.93), (-0.72, 0.86), (0.94, -0.42), (-0.95, -0.38), (0.2, 1.08), (-0.2, -1.08)):
-    via(vx, vy, r=0.0115)
+# buses de potencia: pareja de pistas gruesas en los cuatro ejes
+for k in range(4):
+    a = math.pi / 2 * k
+    ca, sa = math.cos(a), math.sin(a)
+    for side in (-1, 1):
+        off = side * 0.238
+        trace([polar(0.900, off, ca, sa), polar(0.966, off, ca, sa), polar(1.150, off, ca, sa)], width=0.013)
+        x, y = polar(1.162, off, ca, sa)
+        pad(x, y, r=0.019)
+
+# componentes junto a los buses de cada eje
+for k in range(4):
+    a = math.pi / 2 * k
+    ca, sa = math.cos(a), math.sin(a)
+    for side in (-1, 1):
+        off = side * 0.238
+        for step in (0.972, 1.030):
+            x, y = polar(step, off + side * 0.030, ca, sa)
+            smd(x, y, angle=a, w=0.040, h=0.020)
+        x, y = polar(1.090, off - side * 0.028, ca, sa)
+        via(x, y, r=0.011)
+
 
 # ---------------- Cámara y luces ----------------
 cam_data = bpy.data.cameras.new("Cam")
