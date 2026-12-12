@@ -92,8 +92,11 @@ max_radius = max((((lon - lon0) * coslat) ** 2 + (lat - lat0) ** 2) ** 0.5 for l
 scale = 1.12 / max_radius
 
 
+MED = 0.70  # el medallón ocupa el 70% del encuadre; el resto es para las trazas
+
+
 def to_world(lon, lat):
-    return ((lon - lon0) * coslat * scale, (lat - lat0) * scale)
+    return ((lon - lon0) * coslat * scale * MED, (lat - lat0) * scale * MED)
 
 
 def uv_of(lon, lat):
@@ -146,7 +149,9 @@ def material(name, color, metallic=0.0, roughness=0.8):
     return mat
 
 
-gold = material("Oro", (0.88, 0.66, 0.23), metallic=1.0, roughness=0.24)
+gold = material("Oro", (0.90, 0.68, 0.25), metallic=1.0, roughness=0.22)
+gold_flat = material("Oro_plano", (0.92, 0.72, 0.30), metallic=0.55, roughness=0.34)
+gold_dark = material("Oro_oscuro", (0.34, 0.24, 0.09), metallic=0.7, roughness=0.42)
 
 # ---------------- Terreno: elevación + pendiente + ruido ----------------
 terrain = bpy.data.materials.new("Terreno")
@@ -329,13 +334,141 @@ for name, polys in rings.items():
     }
 
 # ---------------- Anillos ----------------
-bpy.ops.mesh.primitive_torus_add(major_radius=1.155, minor_radius=0.011, major_segments=200, minor_segments=12, location=(0, 0, 0.0))
-rim = bpy.context.active_object
-rim.data.materials.append(gold)
+R_OUT, R_IN = 0.862, 0.824
 
-bpy.ops.mesh.primitive_torus_add(major_radius=1.09, minor_radius=0.0045, major_segments=200, minor_segments=8, location=(0, 0, 0.012))
-rim2 = bpy.context.active_object
-rim2.data.materials.append(gold)
+
+def add_mesh(name, verts, faces, mat=None, smooth=False):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.validate()
+    me.update()
+    ob = bpy.data.objects.new(name, me)
+    scene.collection.objects.link(ob)
+    if mat:
+        ob.data.materials.append(mat)
+    if smooth:
+        for poly in me.polygons:
+            poly.use_smooth = True
+    return ob
+
+
+def ring_band(name, r_in, r_out, z, segments=240, mat=None, arc=None):
+    verts, faces = [], []
+    a0, a1 = (0.0, 2 * math.pi) if arc is None else arc
+    n = max(3, int(segments * (a1 - a0) / (2 * math.pi)))
+    for i in range(n + 1):
+        a = a0 + (a1 - a0) * i / n
+        ca, sa = math.cos(a), math.sin(a)
+        verts.append((r_in * ca, r_in * sa, z))
+        verts.append((r_out * ca, r_out * sa, z))
+    for i in range(n):
+        a = i * 2
+        faces.append((a, a + 1, a + 3, a + 2))
+    return add_mesh(name, verts, faces, mat)
+
+
+def tick_ring(name, r0, r1, z, count=96, width=0.0035, mat=None):
+    verts, faces = [], []
+    for i in range(count):
+        a = 2 * math.pi * i / count
+        ca, sa = math.cos(a), math.sin(a)
+        nx, ny = -sa * width, ca * width
+        idx = len(verts)
+        verts += [
+            (r0 * ca - nx, r0 * sa - ny, z),
+            (r0 * ca + nx, r0 * sa + ny, z),
+            (r1 * ca + nx, r1 * sa + ny, z),
+            (r1 * ca - nx, r1 * sa - ny, z),
+        ]
+        faces.append((idx, idx + 1, idx + 2, idx + 3))
+    return add_mesh(name, verts, faces, mat)
+
+
+ring_band("Anillo", R_IN, R_OUT, 0.014, mat=gold_flat)
+ring_band("Anillo_linea", 0.872, 0.876, 0.010, segments=240, mat=gold_flat)
+tick_ring("Anillo_marcas", 0.800, 0.818, 0.012, count=96, width=0.0028, mat=gold_flat)
+for k in range(4):
+    start = math.pi / 2 * k + 0.09
+    ring_band("Arco_%d" % k, 0.834, 0.852, 0.020, segments=240, mat=gold_dark, arc=(start, start + math.pi / 2 - 0.18))
+
+
+# ---------------- Trazas de circuito (PCB) ----------------
+def trace(points, width=0.0125, z=0.009):
+    curve = bpy.data.curves.new("Traza", "CURVE")
+    curve.dimensions = "3D"
+    curve.bevel_depth = width / 2.0
+    curve.bevel_resolution = 2
+    spl = curve.splines.new("POLY")
+    spl.points.add(len(points) - 1)
+    for i, (x, y) in enumerate(points):
+        spl.points[i].co = (x, y, z, 1.0)
+    ob = bpy.data.objects.new("Traza", curve)
+    scene.collection.objects.link(ob)
+    ob.data.materials.append(gold)
+    return ob
+
+
+def pad(x, y, r=0.019, z=0.009):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=r, depth=0.006, location=(x, y, z))
+    ob = bpy.context.active_object
+    ob.data.materials.append(gold)
+    return ob
+
+
+def square_pad(x, y, s=0.014, z=0.009):
+    verts = [(x - s, y - s, z), (x + s, y - s, z), (x + s, y + s, z), (x - s, y + s, z),
+             (x - s, y - s, z + 0.005), (x + s, y - s, z + 0.005), (x + s, y + s, z + 0.005), (x - s, y + s, z + 0.005)]
+    faces = [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)]
+    return add_mesh("Pad", verts, faces, gold_flat)
+
+
+def via(x, y, r=0.0165, z=0.009):
+    bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=0.0034, major_segments=28, minor_segments=8, location=(x, y, z))
+    ob = bpy.context.active_object
+    ob.data.materials.append(gold)
+    return ob
+
+
+def polar(r, off, ca, sa):
+    return (r * ca - off * sa, r * sa + off * ca)
+
+
+def bus(angle, cluster=0.0, offsets=(-0.084, -0.042, 0.0, 0.042, 0.084), end=1.148, stubs=False):
+    ca, sa = math.cos(angle), math.sin(angle)
+    for i, off in enumerate(offsets):
+        d = (len(offsets) // 2 - i) * 0.013
+        r0 = 0.884
+        pts = [
+            polar(r0, cluster + off, ca, sa),
+            polar(r0 + 0.042, cluster + off, ca, sa),
+            polar(r0 + 0.042 + abs(d), cluster + off + d, ca, sa),
+            polar(end, cluster + off + d, ca, sa),
+        ]
+        trace(pts)
+        sx, sy = polar(r0 - 0.006, cluster + off, ca, sa)
+        square_pad(sx, sy, s=0.009)
+        x, y = polar(end + 0.012, cluster + off + d, ca, sa)
+        if i % 2 == 0:
+            via(x, y)
+        elif i == 1:
+            pad(x, y)
+        else:
+            square_pad(x, y, s=0.015)
+        if stubs and i % 2 == 1:
+            x2, y2 = polar(r0 + 0.05, cluster + off - 0.03, ca, sa)
+            trace([polar(r0 + 0.02, cluster + off, ca, sa), (x2, y2)])
+            via(x2, y2, r=0.0095)
+
+
+bus(math.pi / 2)                      # norte
+bus(0.0, stubs=True)                  # oriente
+bus(math.pi, stubs=True)              # occidente
+bus(math.pi * 1.5, cluster=-0.185, offsets=(-0.052, 0.0, 0.052))   # sur izquierda
+bus(math.pi * 1.5, cluster=0.185, offsets=(-0.052, 0.0, 0.052))    # sur derecha
+
+# vías sueltas de detalle
+for (vx, vy) in ((0.63, 0.93), (-0.72, 0.86), (0.94, -0.42), (-0.95, -0.38), (0.2, 1.08), (-0.2, -1.08)):
+    via(vx, vy, r=0.0115)
 
 # ---------------- Cámara y luces ----------------
 cam_data = bpy.data.cameras.new("Cam")

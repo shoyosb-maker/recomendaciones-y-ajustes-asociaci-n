@@ -63,7 +63,7 @@ python tools/build-dem.py
 blender -b -P tools/mapa-3d.py
 ```
 
-El script arma una malla regular de 760 × 760 celdas recortada con el polígono de los tres departamentos, le aplica la altura del DEM, y crea los bordes dorados siguiendo el relieve. El material del terreno combina altura (valle, cafetal, bosque, páramo, roca, nieve), pendiente y ruido, con micro relieve en el bump. Guarda `assets/map/mapa-eje-cafetero.png` con fondo transparente; la versión que usa la página es `assets/map/mapa-eje-cafetero.webp` (exportar con el mismo encuadre). Los anillos se dibujan en Blender y el anillo segmentado con CSS.
+El script arma una malla regular de 760 × 760 celdas recortada con el polígono de los tres departamentos, le aplica la altura del DEM, y crea los bordes dorados siguiendo el relieve. El material del terreno combina altura (valle, cafetal, bosque, páramo, roca, nieve), pendiente y ruido, con micro relieve en el bump. Alrededor del medallón dibuja el anillo con marcas y arcos, y las **trazas de circuito impreso** (pistas, pads y vías) que conectan con el aro, todo en oro. El medallón ocupa el 70 % del encuadre (`MED` en el script) para dejar sitio a las trazas. Guarda `assets/map/mapa-eje-cafetero.png` con fondo transparente; la versión que usa la página es `assets/map/mapa-eje-cafetero.webp` (exportar con el mismo encuadre).
 
 Si se cambia el encuadre, hay que actualizar los porcentajes de las etiquetas de los departamentos y los puntos de las líneas guía en `index.html`; el render imprime los valores (`LABELS`) al terminar.
 
